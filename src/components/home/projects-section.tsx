@@ -21,12 +21,14 @@ function ProjectCard({ project, variant, className = "" }: { project: ResolvedPr
   const facts = project.stats?.slice(0, 3);
   const featured = variant !== "normal";
   const fill = variant === "fill";
+  const sizes = featured ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 50vw, 100vw";
   return (
     <Link
       href={projectHref(project.slug)}
       transitionTypes={["nav-forward"]}
-      style={{ "--project": project.accent } as CSSProperties}
-      className={`reveal group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface p-2 transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[var(--shadow-lg)] ${className}`}
+      data-spotlight
+      style={{ "--project": project.accent, "--spot": project.accent } as CSSProperties}
+      className={`spotlight reveal group relative flex flex-col overflow-hidden rounded-2xl border border-line bg-surface bg-[radial-gradient(120%_70%_at_50%_0%,color-mix(in_oklab,var(--project)_11%,transparent),transparent_65%)] p-2 transition-[border-color,box-shadow] duration-300 hover:border-line-strong hover:shadow-[var(--shadow-lg)] ${className}`}
     >
       {/* Brilho na cor do projeto, só no hover. */}
       <span
@@ -34,15 +36,26 @@ function ProjectCard({ project, variant, className = "" }: { project: ResolvedPr
         className="pointer-events-none absolute inset-x-0 top-0 h-px origin-left scale-x-0 bg-(--project) transition-transform duration-500 ease-out group-hover:scale-x-100"
       />
       <ViewTransition name={shotTransitionName(project.slug)} share="morph" default="none">
-        <BrowserFrame url={displayUrl(project)} className={fill ? "lg:flex lg:flex-1 lg:flex-col" : ""}>
-          <div className={`relative aspect-[16/10] overflow-hidden ${fill ? "lg:aspect-auto lg:flex-1" : ""}`}>
+        <BrowserFrame url={displayUrl(project)} className={`reveal-clip ${fill ? "lg:flex lg:flex-1 lg:flex-col" : ""}`}>
+          <div className={`preview-frame relative aspect-[16/10] overflow-hidden ${fill ? "lg:aspect-auto lg:flex-1" : ""}`}>
             <ProjectShot
               image={project.cover}
               title={project.title}
               accent={project.accent}
-              sizes={featured ? "(min-width: 1024px) 60vw, 100vw" : "(min-width: 1024px) 34vw, (min-width: 640px) 50vw, 100vw"}
-              className="transition-transform duration-700 ease-out group-hover:scale-[1.025]"
+              sizes={sizes}
+              className={`transition-[transform,opacity] duration-700 ease-out group-hover:scale-[1.025] ${project.fullPage ? "pointer-fine:group-hover:opacity-0" : ""}`}
             />
+            {/* Com mouse: no hover, o print da página inteira desce sozinho. */}
+            {project.fullPage && (
+              <Image
+                src={project.fullPage.src}
+                alt=""
+                width={project.fullPage.width}
+                height={project.fullPage.height}
+                sizes={sizes}
+                className="preview-pan absolute inset-x-0 top-0 hidden h-auto w-full opacity-0 transition-opacity duration-500 pointer-fine:block pointer-fine:group-hover:opacity-100"
+              />
+            )}
           </div>
         </BrowserFrame>
       </ViewTransition>
@@ -100,7 +113,7 @@ function SiteRow({ project }: { project: ResolvedProject }) {
         href={projectHref(project.slug)}
         transitionTypes={["nav-forward"]}
         style={{ "--project": project.accent } as CSSProperties}
-        className="group grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-4 py-4 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] md:grid-cols-[9.5rem_minmax(0,1.1fr)_minmax(0,1fr)_4rem_auto] md:gap-6"
+        className="group grid grid-cols-[6.5rem_minmax(0,1fr)_auto] items-center gap-4 rounded-xl py-4 transition-colors hover:bg-[color-mix(in_oklab,var(--project)_7%,transparent)] sm:px-2 sm:grid-cols-[8.5rem_minmax(0,1fr)_auto] md:grid-cols-[9.5rem_minmax(0,1.1fr)_minmax(0,1fr)_4rem_auto] md:gap-6"
       >
         <span className="relative block aspect-[16/10] overflow-hidden rounded-lg border border-line bg-surface-2">
           {project.cover && (
@@ -132,11 +145,26 @@ function SiteRow({ project }: { project: ResolvedProject }) {
   );
 }
 
+/**
+ * Larguras dos cards depois dos dois em destaque (grade de 12 colunas):
+ * linhas de 2, mais largas, para os primeiros, e linhas de 3 no resto, de
+ * um jeito que a última linha sempre fecha. No tablet (2 colunas), um card
+ * que sobraria sozinho ocupa a linha inteira.
+ */
+function normalSpans(count: number) {
+  const pairs = count === 1 ? 1 : [0, 2, 1][count % 3];
+  return Array.from({ length: count }, (_, i) => {
+    const lastOdd = count % 2 === 1 && i === count - 1;
+    return `${lastOdd ? "sm:col-span-2 " : ""}${i < pairs * 2 ? "lg:col-span-6" : "lg:col-span-4"}`;
+  });
+}
+
 export function ProjectsSection() {
   const all = getProjects();
   const systems = all.filter((project) => project.category === "sistema");
   const sites = all.filter((project) => project.category === "site");
   const live = all.filter((project) => project.liveUrl).length;
+  const spans = normalSpans(Math.max(0, systems.length - 2));
 
   return (
     <Section id="projetos" label="Projetos">
@@ -152,7 +180,7 @@ export function ProjectsSection() {
             key={project.slug}
             project={project}
             variant={i === 0 ? "lead" : i === 1 ? "fill" : "normal"}
-            className={i === 0 ? "sm:col-span-2 lg:col-span-7" : i === 1 ? "sm:col-span-2 lg:col-span-5" : "lg:col-span-4"}
+            className={i === 0 ? "sm:col-span-2 lg:col-span-7" : i === 1 ? "sm:col-span-2 lg:col-span-5" : spans[i - 2]}
           />
         ))}
       </div>

@@ -24,7 +24,7 @@ function subscribeKind(listener: () => void) {
 /* ---------- Cores por tema (as mesmas de --accent e --fg em globals.css) ---------- */
 
 const PALETTES = {
-  dark: { accent: [0.235, 0.812, 0.902, 1] as [number, number, number, number], ink: [0.93, 0.93, 0.94, 0.9] as [number, number, number, number] },
+  dark: { accent: [0.235, 0.812, 0.902, 1] as [number, number, number, number], ink: [0.93, 0.93, 0.94, 1] as [number, number, number, number] },
   light: { accent: [0.039, 0.498, 0.6, 0.7] as [number, number, number, number], ink: [0.043, 0.047, 0.055, 1] as [number, number, number, number] },
 };
 

@@ -10,8 +10,18 @@ const noopSubscribe = () => () => {};
 export function switchTheme(next: "light" | "dark", setTheme: (theme: string) => void, origin?: { x: number; y: number }) {
   const root = document.documentElement;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (typeof document.startViewTransition !== "function" || reduce) {
+  // Durante a troca, nada faz transição de cor (cada botão mudaria no seu tempo).
+  root.classList.add("theme-switching");
+  // Aplica na hora (o next-themes só aplicaria num efeito, depois da foto).
+  const apply = () => {
+    root.classList.toggle("dark", next === "dark");
+    root.classList.toggle("light", next === "light");
+    root.style.colorScheme = next;
     setTheme(next);
+  };
+  if (typeof document.startViewTransition !== "function" || reduce) {
+    apply();
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("theme-switching")));
     return;
   }
   const x = origin?.x ?? window.innerWidth / 2;
@@ -19,13 +29,7 @@ export function switchTheme(next: "light" | "dark", setTheme: (theme: string) =>
   const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
   root.classList.add("theme-vt");
-  const transition = document.startViewTransition(() => {
-    // Aplica na hora (o next-themes só aplicaria num efeito, depois da foto).
-    root.classList.toggle("dark", next === "dark");
-    root.classList.toggle("light", next === "light");
-    root.style.colorScheme = next;
-    setTheme(next);
-  });
+  const transition = document.startViewTransition(apply);
   transition.ready
     .then(() => {
       root.animate(
@@ -34,7 +38,7 @@ export function switchTheme(next: "light" | "dark", setTheme: (theme: string) =>
       );
     })
     .catch(() => {});
-  transition.finished.finally(() => root.classList.remove("theme-vt"));
+  transition.finished.finally(() => root.classList.remove("theme-vt", "theme-switching"));
 }
 
 export function ThemeToggle() {

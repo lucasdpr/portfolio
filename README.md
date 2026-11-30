@@ -29,8 +29,12 @@ Feito para abrir rápido, funcionar em qualquer navegador e passar por auditoria
 
 | | Performance | Acessibilidade | Boas práticas | SEO |
 | --- | --- | --- | --- | --- |
-| Desktop (Lighthouse) | 100 | 100 | 100 | 100 |
-| Celular (Lighthouse, CPU 4× mais lenta, sem GPU) | 92–93 | 100 | 100 | 100 |
+| Desktop (Lighthouse) | 99–100 | 100 | 100 | 100 |
+| Celular (Lighthouse, CPU 4× mais lenta, sem GPU) | 76–87 | 100 | 100 | 100 |
+
+Home, `next start` local, várias rodadas (a nota de celular varia com a velocidade da máquina).
+As páginas de projeto ficam em 92–96 no celular. A home caiu em relação à primeira versão
+(92–93) porque cresceu: 14 projetos e a faixa de logos, cerca de 1.400 elementos.
 
 axe-core (WCAG 2.2 AA): nenhuma violação na home e nas páginas de projeto, em tema claro e escuro.
 

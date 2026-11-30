@@ -86,19 +86,24 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
                 {project.headline}
               </p>
             </div>
-            <div className="enter flex flex-wrap items-center gap-3 lg:justify-end" style={{ "--d": 220 } as CSSProperties}>
-              {project.liveUrl && (
-                <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
-                  Ver ao vivo <ArrowUpRight size={14} weight="bold" />
-                </a>
-              )}
-              {project.repoUrl && (
-                <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">
-                  <BrandIcon slug="github" size={16} /> Código
-                </a>
+            {/* Em coluna: a coluna fica só da largura dos botões e não espreme o título. */}
+            <div className="enter flex flex-col items-start gap-3 lg:items-end" style={{ "--d": 220 } as CSSProperties}>
+              {(project.liveUrl || project.repoUrl) && (
+                <div className="flex flex-wrap items-center gap-3">
+                  {project.liveUrl && (
+                    <a href={project.liveUrl} target="_blank" rel="noreferrer" className="btn btn-primary">
+                      Ver ao vivo <ArrowUpRight size={14} weight="bold" />
+                    </a>
+                  )}
+                  {project.repoUrl && (
+                    <a href={project.repoUrl} target="_blank" rel="noreferrer" className="btn btn-ghost">
+                      <BrandIcon slug="github" size={16} /> Código
+                    </a>
+                  )}
+                </div>
               )}
               {project.note && (
-                <p className="flex w-full items-center gap-1.5 text-xs text-muted lg:justify-end">
+                <p className="flex items-center gap-1.5 text-xs text-muted">
                   {!project.liveUrl && !project.repoUrl && <LockSimple size={13} weight="bold" />}
                   {project.note}
                 </p>

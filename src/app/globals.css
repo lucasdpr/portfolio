@@ -375,6 +375,195 @@ html:has(dialog[open]) {
   }
 }
 
+/* ---- Vida: luz que segue o mouse, prints que rolam, logos e números ---- */
+
+/* Luz que segue o mouse (as coordenadas vêm de components/ui/spotlight.tsx).
+   --spot é a cor da luz: a do projeto nos cards, o acento no resto. */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before,
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.spotlight::before {
+  z-index: -1;
+  background: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--spot, var(--accent)) 14%, transparent),
+    transparent 62%
+  );
+}
+/* A borda acende perto do mouse. */
+.spotlight::after {
+  z-index: 2;
+  padding: 1px;
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--spot, var(--accent)) 70%, transparent),
+    transparent 65%
+  );
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
+@media (hover: hover) {
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Print da página inteira rolando dentro do card no hover (unidades de
+   container: 100cqh = altura da moldura, seja qual for o tamanho do card). */
+.preview-frame {
+  container-type: size;
+}
+@keyframes preview-pan {
+  0%,
+  10% {
+    translate: 0 0;
+  }
+  90%,
+  100% {
+    translate: 0 calc(-100% + 100cqh);
+  }
+}
+@media (hover: hover) {
+  .group:hover .preview-pan {
+    animation: preview-pan 9s ease-in-out infinite alternate;
+  }
+}
+
+/* Moldura que "abre" ao entrar na tela. */
+@keyframes clip-in {
+  from {
+    clip-path: inset(7% 5% 7% 5% round 14px);
+  }
+  to {
+    clip-path: inset(0 round 12px);
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal-clip {
+    animation: clip-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 75%;
+  }
+}
+
+/* Palavra que gira no topo: 5 palavras + a primeira repetida, para emendar. */
+.rotator {
+  display: inline-grid;
+  height: 1.3em;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+.rotator-track {
+  display: flex;
+  flex-direction: column;
+  animation: rotate-words 12.5s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.rotator-track > span {
+  height: 1.3em;
+  line-height: 1.3em;
+  white-space: nowrap;
+}
+@keyframes rotate-words {
+  0%,
+  16% {
+    translate: 0 0;
+  }
+  20%,
+  36% {
+    translate: 0 -1.3em;
+  }
+  40%,
+  56% {
+    translate: 0 -2.6em;
+  }
+  60%,
+  76% {
+    translate: 0 -3.9em;
+  }
+  80%,
+  96% {
+    translate: 0 -5.2em;
+  }
+  100% {
+    translate: 0 -6.5em;
+  }
+}
+
+/* Faixa de logos andando (pausa no hover). */
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  animation: marquee 48s linear infinite;
+}
+.marquee-track.is-reverse {
+  animation-direction: reverse;
+  animation-duration: 56s;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Números do topo contando (inteiro animado com @property). O número real
+   fica no HTML para leitor de tela e para navegadores mais antigos. */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes countup {
+  from {
+    --n: var(--from, 0);
+  }
+}
+.countup-anim {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .countup-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .countup-anim {
+      display: inline;
+      --n: var(--to);
+      counter-reset: n var(--n);
+      animation: countup 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+    }
+    .countup-anim::after {
+      content: counter(n) attr(data-suffix);
+    }
+  }
+}
+
 @keyframes ping {
   75%,
   100% {
@@ -740,6 +929,13 @@ html.theme-vt::view-transition-new(root) {
   mix-blend-mode: normal;
 }
 
+/* Enquanto o tema troca, as cores mudam de uma vez, sem transição. */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
 /* ==========================================================================
    Reduzir movimento: nada se move sozinho.
    ========================================================================== */
@@ -757,7 +953,11 @@ html.theme-vt::view-transition-new(root) {
     transition-duration: 0.01ms !important;
   }
   .reveal,
-  .scroll-pan {
+  .reveal-clip,
+  .scroll-pan,
+  .preview-pan,
+  .marquee-track,
+  .rotator-track {
     animation: none !important;
   }
   ::view-transition-old(*),

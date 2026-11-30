@@ -204,6 +204,7 @@ export const projects: Project[] = [
       "Sinótico 3D das máquinas em Three.js, com o status de cada posição por cor",
       "Checklists digitais com laudo em PDF e troca guiada por peça reserva",
       "PWA instalável com cache offline, notificações push e auditoria de ações",
+      "A mesma API e o mesmo banco atendem também o OMS Logística, o app de pedidos de transporte",
       "Backup diário automático do banco com GitHub Actions",
     ],
     category: "sistema",
@@ -220,6 +221,64 @@ export const projects: Project[] = [
     showcase: "/projetos/oms-painel-completo.jpg",
     gallery: ["/projetos/oms-inspecao.jpg", "/projetos/oms-veios.jpg", "/projetos/oms.jpg"],
     liveUrl: "https://lucasdpr.github.io/oficina-oms/",
+  },
+  {
+    slug: "logistica",
+    title: "OMS Logística",
+    headline: "Pedidos de caminhão e carreta pelo celular, da aprovação à entrega.",
+    description:
+      "PWA da logística interna, sobre a mesma API e o mesmo banco da OMS: quem precisa de transporte pede pelo celular, e a equipe da logística aprova, sugere outro horário ou recusa, e depois marca a saída e a entrega. Usa o mesmo login da OMS, e quem não tem conta pede cadastro pelo próprio app. O front é HTML, CSS e JavaScript puro, sem framework nem etapa de build.",
+    highlights: [
+      "Pedido em 4 passos, com atalho para repetir um anterior e uma grade que mostra os horários já ocupados ou disputados",
+      "A logística aprova, recusa com motivo ou sugere outro horário, que a pessoa aceita ou recusa no app; o choque com outro pedido aparece no próprio cartão",
+      "Acompanhamento do transporte (aprovado, saiu, entregue) com notificação push a cada etapa",
+      "Sem sinal, o pedido fica guardado no aparelho e é enviado sozinho quando a conexão volta",
+      "Visão do dia para a logística, histórico com filtros e exportação para planilha, e um quadro de transportes para a TV do escritório",
+      "Modo treino no primeiro acesso: a pessoa faz um pedido de mentira, guiada passo a passo, sem enviar nada",
+    ],
+    category: "sistema",
+    year: "2026",
+    tags: ["JavaScript", "PWA", "Service Worker", "Web Push", "FastAPI", "PostgreSQL", "Neon", "Render"],
+    accent: "#ff8a1f",
+    // Contados no app (js/app.js): chamadas distintas a /api/logistica/* (método + rota);
+    // o front não tem package.json nem script externo.
+    stats: [
+      { value: "29", label: "endpoints só da logística" },
+      { value: "4", label: "passos para pedir" },
+      { value: "0", label: "dependências no front" },
+    ],
+    screenshot: "/projetos/logistica.jpg",
+    gallery: ["/projetos/logistica-celular.jpg", "/projetos/logistica-decidir.jpg", "/projetos/logistica-quadro.jpg"],
+    note: "Sistema interno · prints com dados fictícios",
+  },
+  {
+    slug: "orbita",
+    title: "Órbita",
+    headline: "Site de comunidade integrado ao Discord: login, bingo ao vivo e bot de aniversários.",
+    description:
+      "Site público de uma comunidade LGBTQIAPN+ brasileira no Discord, ligado ao próprio servidor: membros e impulsos ao vivo, eventos, calendário anual, aniversariantes e apoiadores. Por trás, funções serverless conversam com a API do Discord e guardam o estado em mensagens do próprio bot, sem banco de dados.",
+    highlights: [
+      "Login com Discord (OAuth2, só nome e foto) e sessão em cookie assinado com HMAC-SHA256",
+      "Rota de interações do Discord com assinatura Ed25519 conferida: botão, janela e o comando /aniversario",
+      "Bingo ao vivo: cartela gerada pelo ID da conta e conferida no servidor; só a staff sorteia",
+      "Aniversários guardados num canal escondido e parabéns diário por rotina agendada (cron), sem repetir no mesmo dia",
+      "Trilha sonora própria gerada em Python (NumPy), com loop sem emenda",
+    ],
+    category: "sistema",
+    year: "2026",
+    tags: ["JavaScript", "Vercel Functions", "Discord API", "OAuth2", "HTML5", "CSS3", "Python"],
+    accent: "#d946ef",
+    // Contados no repositório: rotas em api/ (arquivos com "_" são módulos, não rotas).
+    stats: [
+      { value: "5", label: "funções serverless" },
+      { value: "0", label: "banco de dados: estado no Discord" },
+      { value: "OAuth2", label: "login com Discord" },
+    ],
+    screenshot: "/projetos/orbita.jpg",
+    showcase: "/projetos/orbita-completo.jpg",
+    gallery: ["/projetos/orbita-eventos.jpg", "/projetos/orbita-calendario.jpg"],
+    liveUrl: "https://orbita-blue-psi.vercel.app/",
+    repoUrl: "https://github.com/lucasdpr/Orbita-",
   },
   {
     slug: "abastecimento",
@@ -286,6 +345,30 @@ export const projects: Project[] = [
     note: "Prints com dados de demonstração",
   },
   {
+    slug: "bad-luck",
+    title: "Bad Luck Tattoo & Piercing",
+    headline: "Estúdio de tattoo e piercing com explorador interativo e agendamento pelo WhatsApp.",
+    description:
+      "Site para o estúdio Bad Luck, de Barra Mansa (RJ), com uma área para piercing e outra para tattoo. Cada parte tem uma interação própria e o agendamento monta a mensagem e envia para o WhatsApp de quem vai atender.",
+    highlights: [
+      "Explorador com mapas ilustrados e pontos clicáveis por região do corpo",
+      "Vitrine com 50 joias em 6 categorias: filtro, zoom e botão \"Separar\", que leva a joia junto no agendamento",
+      "Agendamento passo a passo com um celular que mostra a mensagem sendo montada ao vivo",
+      "Mensagem vai para o WhatsApp de quem atende: piercing, tattoo ou as duas, cada uma para a pessoa certa",
+      "Portfólio com filtro por estilo e um baralho que sorteia a próxima tattoo",
+    ],
+    category: "site",
+    year: "2026",
+    tags: ["HTML5", "CSS3", "JavaScript", "Vercel"],
+    accent: "#e11d48",
+    screenshot: "/projetos/bad-luck.jpg",
+    showcase: "/projetos/bad-luck-completo.jpg",
+    gallery: ["/projetos/bad-luck-piercing.jpg", "/projetos/bad-luck-agendamento.jpg", "/projetos/bad-luck-tattoo.jpg"],
+    liveUrl: "https://badlucktattoepiercing.vercel.app/",
+    repoUrl: "https://github.com/lucasdpr/badlucktattoepiercing",
+    note: "Versão de demonstração · fotos provisórias",
+  },
+  {
     slug: "noctun",
     title: "Noctun Tarot",
     headline: "Site de leituras de tarot com loja e pedido pelo WhatsApp.",
@@ -334,6 +417,34 @@ export const projects: Project[] = [
     liveUrl: "https://oficinadoar.xyz",
   },
   {
+    slug: "casa-de-mainha",
+    title: "Casa de Mainha",
+    headline: "Cafeteria e confeitaria: cardápio por categoria, mapa e contato pelo WhatsApp.",
+    description:
+      "Site de uma cafeteria e confeitaria em Barra Mansa (RJ), com identidade afetiva (azulejos, fotos em polaroide e letra manuscrita): cardápio em abas por categoria, como chegar com mapa e contato direto pelo WhatsApp.",
+    category: "site",
+    year: "2026",
+    tags: ["HTML5", "CSS3", "JavaScript"],
+    accent: "#9f1239",
+    screenshot: "/projetos/casa-de-mainha.jpg",
+    gallery: ["/projetos/casa-de-mainha-cardapio.jpg"],
+    note: "Sem link público no momento",
+  },
+  {
+    slug: "barro",
+    title: "Barro Interiores",
+    headline: "Estúdio de interiores apresentado por uma paleta de quatro tons de terra.",
+    description:
+      "Site de apresentação de um estúdio de interiores: manifesto, cinco ambientes de um mesmo apartamento e a paleta de quatro tons que se repete em cada projeto. Direção de arte com tipografia serifada, cores de terra e imagens grandes.",
+    category: "site",
+    year: "2026",
+    tags: ["HTML5", "CSS3", "JavaScript"],
+    accent: "#9c4a34",
+    screenshot: "/projetos/barro.jpg",
+    gallery: ["/projetos/barro-ambientes.jpg", "/projetos/barro-paleta.jpg"],
+    repoUrl: "https://github.com/lucasdpr/tons-de-terra-guilherme-",
+  },
+  {
     slug: "brasa-da-vila",
     title: "Brasa da Vila",
     headline: "Cardápio digital com pedido direto no WhatsApp.",
@@ -362,13 +473,21 @@ export const timeline: TimelineItem[] = [
     period: "2025 – 2026",
     title: "OMS — gestão da manutenção industrial",
     place: "Python, FastAPI, PostgreSQL e PWA",
-    description: "API com 120+ endpoints, painel em tempo real do desgaste das peças, visualização 3D das máquinas e laudos em PDF.",
+    description:
+      "API com 120+ endpoints, painel em tempo real do desgaste das peças, visualização 3D das máquinas e laudos em PDF. Em 2026, a mesma API passou a atender o app de logística.",
   },
   {
     period: "2026",
     title: "Central de Abastecimento, Pass-Line e NEXUS",
     place: "Next.js, TypeScript, PostgreSQL e IA",
     description: "Painel sobre as planilhas do SAP com assistente de IA, app de medição que funciona sem internet e uma plataforma de busca em documentos com IA (RAG).",
+  },
+  {
+    period: "2026",
+    title: "Órbita e novos sites",
+    place: "Discord, funções serverless e negócios locais",
+    description:
+      "Site da comunidade Órbita integrado ao Discord (login, bingo ao vivo e rotinas agendadas) e sites para um estúdio de tattoo e piercing, uma cafeteria e um estúdio de interiores.",
   },
   {
     period: "Atual",
@@ -398,7 +517,7 @@ export const workflow = [
   },
 ];
 
-export type CapabilityDemo = "dashboard" | "offline" | "sites" | "assistant";
+export type CapabilityDemo = "dashboard" | "offline" | "sites" | "assistant" | "integrations";
 
 /** O que eu sei fazer: cada item aponta para projetos reais (pelos slugs). */
 export const capabilities: {
@@ -419,7 +538,7 @@ export const capabilities: {
     demo: "offline",
     title: "Apps que funcionam offline",
     description: "PWAs instaláveis que salvam os dados no aparelho e sincronizam quando a conexão volta.",
-    usedIn: ["pass-line", "oms"],
+    usedIn: ["pass-line", "logistica", "oms"],
     stack: ["Service Worker", "Dexie.js", "Supabase"],
   },
   {
@@ -430,10 +549,17 @@ export const capabilities: {
     stack: ["RAG", "pgvector", "LLMs", "PostgreSQL"],
   },
   {
+    demo: "integrations",
+    title: "Integrações e bots",
+    description: "Bots e sites que conversam com plataformas de terceiros: login com OAuth2, comandos e botões no Discord, assinaturas conferidas e rotinas agendadas.",
+    usedIn: ["orbita", "economy-bot"],
+    stack: ["Discord API", "OAuth2", "Node.js", "Serverless"],
+  },
+  {
     demo: "sites",
     title: "Sites responsivos",
     description: "Sites e catálogos pensados primeiro pro celular, com contato direto pelo WhatsApp.",
-    usedIn: ["rts-epi", "oficina-do-ar", "brasa-da-vila"],
+    usedIn: ["bad-luck", "rts-epi", "oficina-do-ar"],
     stack: ["HTML", "CSS", "JavaScript"],
   },
 ];

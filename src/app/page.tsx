@@ -7,7 +7,9 @@ import { Hero } from "@/components/home/hero";
 import { LegacyProjectHash } from "@/components/home/legacy-project-hash";
 import { ProjectsSection } from "@/components/home/projects-section";
 import { Stack } from "@/components/home/stack";
+import { TechMarquee, technologies } from "@/components/home/tech-marquee";
 import { Timeline } from "@/components/home/timeline";
+import { BrandSprite } from "@/components/ui/brand-icon";
 import { projects } from "@/lib/data";
 
 export const metadata: Metadata = {
@@ -22,6 +24,9 @@ export default function Home() {
     <ViewTransition enter={directional} exit={directional} default="none">
       <div>
         <Hero />
+        {/* Cada logo desenhado uma vez; a faixa e a Stack reaproveitam por <use>. */}
+        <BrandSprite slugs={technologies().map((item) => item.slug)} />
+        <TechMarquee />
         <ProjectsSection />
         <Capabilities />
         <About />

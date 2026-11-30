@@ -33,17 +33,20 @@ inicial do nome no lugar.
 Cada item de `projects` vira um card na home e uma página própria em
 `/projetos/<slug>`, com prévia de link (LinkedIn/WhatsApp) gerada sozinha.
 
-- `category`: `"sistema"` entra na grade principal (os dois primeiros em destaque);
-  `"site"` entra na lista de sites. A ordem do array é a ordem na página.
+- `category`: `"sistema"` entra na grade principal (os dois primeiros em destaque; os
+  outros se arrumam sozinhos em linhas de 2 e de 3, sem deixar buraco); `"site"` entra
+  na lista de sites. A ordem do array é a ordem na página.
 - `screenshot`: print principal (card e topo da página). Salve em `public/projetos/`,
   de preferência em 16:10 (ex: 1600×1000).
 - `showcase` (opcional): print da página inteira, bem alto. Na página do projeto ele
-  "rola" dentro da janela conforme a pessoa rola a página.
+  "rola" dentro da janela conforme a pessoa rola a página; no card da home (sistemas),
+  desce sozinho quando o mouse passa por cima.
 - `gallery`: outras telas, mostradas em "Outras telas" (clique amplia).
 - `problem`, `description`, `highlights` e `stats`: o texto da página. Os `stats`
   também aparecem no card.
 - `accent`: cor do projeto (detalhes do card e da página).
 - `liveUrl`, `repoUrl` e `note`: links e aviso curto (ex: "Sistema interno").
+  Sistema interno sem link: prints com dados fictícios e um `note` dizendo isso.
 
 Links antigos no formato `/#projeto-nexus` (de currículos e e-mails já enviados)
 continuam funcionando: levam à página nova.
@@ -96,7 +99,16 @@ LinkedIn e VS Code não existem lá (a Microsoft pediu a remoção): o LinkedIn 
   [`src/components/home/field-shaders.ts`](src/components/home/field-shaders.ts)
   (a mesma conta em WGSL e GLSL; mude as duas), renderizador em `field-renderer.ts`
   e componente em `hero-field.tsx`. `?render=webgl` no endereço força o plano B.
-- **Revelação ao rolar:** classe `reveal` (CSS puro, em `globals.css`).
+- **Revelação ao rolar:** classes `reveal` (texto e cards) e `reveal-clip` (molduras que
+  "abrem"), CSS puro em `globals.css`.
+- **Frase que gira no topo** ("Eu construo ..."): lista `BUILDS` em
+  `src/components/home/hero.tsx`. São 5 palavras; se mudar a quantidade, ajuste os
+  passos de `@keyframes rotate-words` em `globals.css`.
+- **Números do topo contando:** `src/components/ui/count-up.tsx` (CSS com `@property`).
+- **Faixa de logos:** `src/components/home/tech-marquee.tsx`, montada sozinha a partir da
+  stack e das tags dos projetos.
+- **Luz que segue o mouse:** qualquer elemento com `data-spotlight` e a classe
+  `spotlight` (a cor vem de `--spot`); o ouvinte único fica em `src/components/ui/spotlight.tsx`.
 - **Transição entre páginas:** `<ViewTransition>` em `src/app/page.tsx`,
   `src/app/projetos/[slug]/page.tsx` e no card do projeto. As animações ficam no fim de `globals.css`.
 - **Tema:** o botão espalha o novo tema num círculo (`theme-toggle.tsx`).

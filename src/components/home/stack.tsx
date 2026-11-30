@@ -31,7 +31,7 @@ export async function Stack() {
                 {category.items.map((item) => (
                   <li key={item.name} className={`group flex items-center gap-3 px-4 py-3.5 transition-colors hover:bg-surface-2 ${cellLines}`}>
                     {item.slug ? (
-                      <BrandIcon slug={item.slug} size={18} className="text-muted transition-colors duration-300 group-hover:text-(--brand)" />
+                      <BrandIcon slug={item.slug} size={18} sprite className="text-muted transition-colors duration-300 group-hover:text-(--brand)" />
                     ) : (
                       <span aria-hidden="true" className="flex size-[18px] items-center justify-center font-mono text-xs text-subtle">
                         ◇

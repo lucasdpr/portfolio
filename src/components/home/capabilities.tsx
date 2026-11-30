@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
-import { CheckCircle, ClockCountdown, Robot, WhatsappLogo, WifiHigh, WifiSlash } from "@phosphor-icons/react/dist/ssr";
+import { CheckCircle, ClockCountdown, DiscordLogo, Robot, WhatsappLogo, WifiHigh, WifiSlash } from "@phosphor-icons/react/dist/ssr";
 import { Section, SectionHeading } from "@/components/ui/section";
 import { capabilities, projects, type CapabilityDemo } from "@/lib/data";
 import { projectHref } from "@/lib/navigation";
@@ -110,6 +110,34 @@ function AssistantDemo() {
   );
 }
 
+function IntegrationsDemo() {
+  return (
+    <div className="flex h-full flex-col rounded-lg border border-line bg-surface p-3">
+      <div className="flex items-center gap-2 border-b border-line pb-2.5">
+        <span className="flex size-6 items-center justify-center rounded-md bg-[#5865f2] text-white">
+          <DiscordLogo size={14} weight="fill" />
+        </span>
+        <span className="text-xs font-medium text-fg"># aniversários</span>
+        <span className="ml-auto font-mono text-[0.6rem] text-subtle">assinatura Ed25519 ✓</span>
+      </div>
+      <div className="relative mt-3 flex flex-1 flex-col gap-2 text-[0.78rem] leading-snug">
+        <p className="chat-q w-fit rounded-xl rounded-bl-sm bg-surface-2 px-3 py-2 font-mono text-fg">
+          /aniversario <span className="text-accent">dia:</span> 15 <span className="text-accent">mês:</span> 03
+        </p>
+        <span className="chat-typing absolute left-0 top-[3.1rem] flex gap-1 rounded-xl rounded-bl-sm bg-surface-2 px-3 py-2.5" aria-hidden="true">
+          <span className="size-1.5 rounded-full bg-muted" />
+          <span className="size-1.5 rounded-full bg-muted" />
+          <span className="size-1.5 rounded-full bg-muted" />
+        </span>
+        <p className="chat-a flex w-fit max-w-[92%] items-start gap-2 rounded-xl rounded-bl-sm border border-line bg-bg px-3 py-2 text-fg">
+          <Robot size={14} weight="bold" className="mt-0.5 shrink-0 text-accent" />
+          <span>Aniversário salvo: 15/03. No dia, o parabéns sai sozinho. <span className="text-subtle">· só você vê</span></span>
+        </p>
+      </div>
+    </div>
+  );
+}
+
 function SitesDemo() {
   return (
     <div className="flex h-full items-center justify-center">
@@ -143,6 +171,7 @@ const demos: Record<CapabilityDemo, () => ReactNode> = {
   dashboard: DashboardDemo,
   offline: OfflineDemo,
   assistant: AssistantDemo,
+  integrations: IntegrationsDemo,
   sites: SitesDemo,
 };
 
@@ -156,11 +185,19 @@ export function Capabilities() {
       </SectionHeading>
 
       <div className="mt-14 grid gap-4 md:grid-cols-2">
-        {capabilities.map((capability) => {
+        {capabilities.map((capability, index) => {
           const Demo = demos[capability.demo];
+          const wide = capabilities.length % 2 === 1 && index === capabilities.length - 1;
           return (
-            <article key={capability.demo} className="reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface">
-              <div aria-hidden="true" className="relative h-56 border-b border-line bg-bg/60 p-4 sm:p-5">
+            <article
+              key={capability.demo}
+              data-spotlight
+              className={`spotlight reveal flex flex-col overflow-hidden rounded-2xl border border-line bg-surface ${wide ? "md:col-span-2 md:flex-row" : ""}`}
+            >
+              <div
+                aria-hidden="true"
+                className={`relative h-56 border-b border-line bg-bg/60 p-4 sm:p-5 ${wide ? "md:h-auto md:min-h-64 md:w-1/2 md:border-b-0 md:border-r" : ""}`}
+              >
                 <span className="absolute right-3 top-2.5 font-mono text-[0.58rem] uppercase tracking-wider text-subtle">ilustração</span>
                 <Demo />
               </div>

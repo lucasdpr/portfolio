@@ -1,11 +1,15 @@
 import type { CSSProperties } from "react";
 import { ArrowDown, DownloadSimple, LinkedinLogo } from "@phosphor-icons/react/dist/ssr";
 import { BrandIcon } from "@/components/ui/brand-icon";
+import { CountUp } from "@/components/ui/count-up";
 import { LocalTime } from "@/components/ui/local-time";
 import { getFacts, profile, socialLinks } from "@/lib/data";
 import { HeroField, RendererBadge } from "./hero-field";
 
 const delay = (ms: number) => ({ "--d": ms }) as CSSProperties;
+
+/** O que eu construo (gira embaixo do título). Tudo tem projeto de verdade por trás. */
+const BUILDS = ["sistemas web", "APIs REST", "PWAs offline", "bots para Discord", "IA com RAG"];
 
 export function Hero() {
   const facts = getFacts();
@@ -37,17 +41,28 @@ export function Hero() {
             </p>
           )}
 
-          <p className="eyebrow enter mt-9" style={delay(60)}>
+          <p className="eyebrow enter mt-8" style={delay(60)}>
             {profile.shortName} — {profile.role}
           </p>
           <h1 className="display enter-title mt-4 max-w-[19ch] text-fg">
             {profile.headline}
           </h1>
-          <p className="lead enter mt-6 max-w-[62ch]" style={delay(220)}>
+          <p className="enter mt-5 flex flex-wrap items-baseline gap-x-2.5 text-xl font-medium tracking-tight text-muted sm:text-2xl" style={delay(180)}>
+            <span>Eu construo</span>
+            <span className="rotator text-accent" aria-hidden="true">
+              <span className="rotator-track">
+                {[...BUILDS, BUILDS[0]].map((word, index) => (
+                  <span key={`${word}-${index}`}>{word}</span>
+                ))}
+              </span>
+            </span>
+            <span className="sr-only">{BUILDS.join(", ")}</span>
+          </p>
+          <p className="lead enter mt-5 max-w-[62ch]" style={delay(240)}>
             {profile.bio[0]}
           </p>
 
-          <ul aria-label="Stack principal" className="enter mt-7 flex flex-wrap gap-1.5" style={delay(300)}>
+          <ul aria-label="Stack principal" className="enter mt-6 flex flex-wrap gap-1.5" style={delay(300)}>
             {profile.mainStack.map((tech) => (
               <li key={tech} className="chip">
                 {tech}
@@ -55,7 +70,7 @@ export function Hero() {
             ))}
           </ul>
 
-          <div className="enter mt-9 flex flex-wrap items-center gap-3" style={delay(380)}>
+          <div className="enter mt-8 flex flex-wrap items-center gap-3" style={delay(380)}>
             <a href="#projetos" className="btn btn-primary">
               Ver projetos
               <ArrowDown size={15} weight="bold" />
@@ -82,7 +97,9 @@ export function Hero() {
             {facts.map((fact) => (
               <div key={fact.label} className="flex flex-col bg-[color-mix(in_oklab,var(--bg)_72%,transparent)] p-4 backdrop-blur-md md:p-5">
                 <dt className="mt-1 text-xs leading-snug text-muted md:text-[0.82rem]">{fact.label}</dt>
-                <dd className="order-first font-mono text-2xl font-semibold tracking-tight text-fg md:text-[1.75rem]">{fact.value}</dd>
+                <dd className="order-first font-mono text-2xl font-semibold tracking-tight text-fg md:text-[1.75rem]">
+                  <CountUp value={fact.value} />
+                </dd>
               </div>
             ))}
           </dl>

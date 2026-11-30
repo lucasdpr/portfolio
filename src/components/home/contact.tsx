@@ -47,7 +47,7 @@ export function Contact() {
           )}
         </div>
 
-        <ul className="reveal divide-y divide-line self-start rounded-2xl border border-line bg-surface">
+        <ul data-spotlight className="spotlight reveal divide-y divide-line self-start rounded-2xl border border-line bg-surface">
           <Row icon={<EnvelopeSimple size={18} weight="bold" />} title="E-mail" detail={profile.email}>
             <CopyButton text={profile.email} message="E-mail copiado" label={`Copiar o e-mail ${profile.email}`} className={action}>
               <Copy size={15} weight="bold" />

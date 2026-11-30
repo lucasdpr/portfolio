@@ -5,6 +5,7 @@ import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CommandPalette } from "@/components/ui/command-palette";
 import { SkipLink } from "@/components/ui/skip-link";
+import { Spotlight } from "@/components/ui/spotlight";
 import { Toaster } from "@/components/ui/toaster";
 import { profile, socialLinks } from "@/lib/data";
 import { SITE_URL } from "@/lib/site-url";
@@ -90,7 +91,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
     >
       <body className="min-h-screen">
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange>
+        {/* Sem disableTransitionOnChange: ele injeta e remove um <style> global a cada
+            carregamento (dois recálculos de estilo da página inteira). As transições
+            de cor são desligadas só na troca de tema, em theme-toggle.tsx. */}
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <SkipLink />
           <SiteHeader />
           {/* Linhas verticais da grade, nas bordas da área de conteúdo. */}
@@ -104,6 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <SiteFooter />
           <CommandPalette />
           <Toaster />
+          <Spotlight />
         </ThemeProvider>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </body>
