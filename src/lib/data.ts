@@ -1,19 +1,17 @@
 /**
  * Conteúdo central do portfólio.
  *
- * Este arquivo concentra praticamente tudo que é "seu": nome, bio, links,
- * tecnologias, projetos e trajetória. Edite aqui primeiro — a maior parte
- * do site vai se atualizar sozinha. O texto grande do topo da página
- * (headline do Hero) fica em `src/components/sections/hero.tsx`, porque
- * tem formatação própria (uma palavra em destaque).
+ * Quase tudo que é "seu" fica aqui: nome, textos, links, tecnologias,
+ * projetos, trajetória e habilidades. Edite este arquivo primeiro — a home,
+ * as páginas de projeto, o sitemap, a paleta de comandos e as prévias de
+ * link se atualizam sozinhos.
  */
-
-import { BASE_PATH } from "./site-config";
 
 export type SkillItem = {
   name: string;
-  /** Slug do Simple Icons (simpleicons.org). Deixe em branco se a
-   * tecnologia/prática não tiver um logo de marca (ex: "Design Responsivo"). */
+  /** Slug do Simple Icons (simpleicons.org). Precisa estar registrado em
+   * `src/components/ui/brand-icon.tsx`. Deixe em branco se a prática não
+   * tiver logo de marca (ex: "Design Responsivo"). */
   slug?: string;
 };
 
@@ -25,7 +23,7 @@ export type SkillCategory = {
 export type ProjectCategory = "sistema" | "site";
 
 export type Project = {
-  /** Identificador curto, usado no endereço do case (ex: #projeto-nexus). */
+  /** Identificador curto, usado no endereço da página (ex: /projetos/nexus). */
   slug: string;
   title: string;
   /** Frase curta que aparece em destaque no card. */
@@ -34,20 +32,19 @@ export type Project = {
   category: ProjectCategory;
   year: string;
   tags: string[];
-  /** Cor de destaque do projeto (luz da vitrine e detalhes do case). */
+  /** Cor de destaque do projeto (detalhes do card e da página). */
   accent: string;
   /** Caminho local (ex: "/projetos/oms.jpg") da imagem principal. Se o
-   * arquivo não existir em `public/projetos/`, a vitrine mostra uma arte gerada. */
+   * arquivo não existir em `public/projetos/`, aparece uma arte gerada. */
   screenshot?: string;
-  /** Print usado na vitrine dos sistemas, se for diferente do `screenshot`.
-   * Pode ser alto (página inteira): a tela "rola" dentro da janela conforme
-   * a pessoa rola a página. */
+  /** Print da página inteira (pode ser bem alto): na página do projeto ele
+   * "rola" dentro da janela conforme a pessoa rola a página. */
   showcase?: string;
-  /** Outras telas do projeto, mostradas na galeria do case. */
+  /** Outras telas do projeto, mostradas na galeria. */
   gallery?: string[];
   /** O problema real que o projeto resolveu (aparece antes da solução). */
   problem?: string;
-  /** O que o projeto tem de mais forte, em tópicos (aparece no case). */
+  /** O que o projeto tem de mais forte, em tópicos. */
   highlights?: string[];
   /** Números verificáveis do projeto (contados no código). */
   stats?: { value: string; label: string }[];
@@ -55,6 +52,8 @@ export type Project = {
   repoUrl?: string;
   /** Aviso curto quando não há link público (ex: sistema interno). */
   note?: string;
+  /** Feito para uma demanda real (cliente ou empresa), não um projeto pessoal ou demo. */
+  real?: boolean;
 };
 
 export type TimelineItem = {
@@ -73,18 +72,30 @@ export type SocialLink = {
 
 export const profile = {
   fullName: "Lucas Gabriel de Paula Rafael",
+  shortName: "Lucas Gabriel",
   firstName: "Lucas",
   role: "Desenvolvedor Full Stack",
+  /** Título grande do topo da página. O "\u00a0" (espaço que não quebra)
+   * mantém "a operação" junto na mesma linha. */
+  headline: "Sistemas que tiram a\u00a0operação do papel.",
   tagline: "Transformo processos feitos no papel e em planilhas em sistemas web, APIs e apps que funcionam offline, com Python, FastAPI, Next.js e PostgreSQL.",
   bio: [
     "Construí sistemas completos para a manutenção de uma siderúrgica: uma API com 120+ endpoints, um painel em cima do SAP com assistente de IA e um app de medição que funciona sem internet.",
     "Disponível para vagas de desenvolvimento full stack.",
   ],
+  /** Texto da seção "Sobre" (o último parágrafo aparece em destaque). */
+  about: [
+    "Sou desenvolvedor full stack em Barra Mansa (RJ) e estudo Engenharia de Software no Centro Universitário de Barra Mansa (UBM), no 6º período, com formatura prevista para 2027.",
+    "Comecei em 2025 fazendo sites para clientes como freelancer. Depois, construí sistemas completos para a manutenção de uma siderúrgica, do banco de dados à interface que a equipe usa em campo pelo celular.",
+    "Disponível para vagas de desenvolvimento full stack.",
+  ],
   education: "Engenharia de Software · 6º período (conclusão em 2027)",
   location: "Barra Mansa - RJ, Brasil",
+  city: "Barra Mansa, RJ",
+  timeZone: "America/Sao_Paulo",
   email: "lucasgrafael05@gmail.com",
   whatsapp: "5524999597969",
-  resumeUrl: `${BASE_PATH}/resume.pdf`,
+  resumeUrl: "/resume.pdf",
   /** Nome do arquivo quando o recrutador baixa o currículo. */
   resumeFileName: "Curriculo-Lucas-Gabriel-Desenvolvedor.pdf",
   availableForWork: true,
@@ -113,7 +124,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Tailwind CSS", slug: "tailwindcss" },
       { name: "Three.js", slug: "threedotjs" },
       { name: "Zod", slug: "zod" },
-      { name: "PWA" },
+      { name: "PWA", slug: "pwa" },
       { name: "Design Responsivo" },
     ],
   },
@@ -138,8 +149,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Git", slug: "git" },
       { name: "Vite", slug: "vite" },
       { name: "GitHub", slug: "github" },
-      // Sem slug: a Microsoft pediu a remoção do ícone do VS Code do Simple
-      // Icons (o mesmo motivo pelo qual o logo do LinkedIn não carrega).
+      // Sem slug: a Microsoft pediu a remoção do ícone do VS Code do Simple Icons.
       { name: "VS Code" },
       { name: "Render", slug: "render" },
       { name: "Vercel", slug: "vercel" },
@@ -150,7 +160,7 @@ export const skillCategories: SkillCategory[] = [
 // `liveUrl`/`repoUrl` ficam de fora quando ainda não há um link público:
 // é melhor não mostrar um botão do que mostrar um que não leva a lugar
 // nenhum. Os sistemas da siderúrgica não têm link de código de propósito:
-// os repositórios citam a empresa. A ordem aqui é a ordem da vitrine
+// os repositórios citam a empresa. A ordem aqui é a ordem da página
 // (os sistemas aparecem primeiro, depois os sites).
 export const projects: Project[] = [
   {
@@ -185,6 +195,7 @@ export const projects: Project[] = [
   },
   {
     slug: "oms",
+    real: true,
     title: "OMS",
     headline: "Gestão da manutenção industrial, do chão de fábrica à gerência.",
     problem:
@@ -196,6 +207,7 @@ export const projects: Project[] = [
       "Sinótico 3D das máquinas em Three.js, com o status de cada posição por cor",
       "Checklists digitais com laudo em PDF e troca guiada por peça reserva",
       "PWA instalável com cache offline, notificações push e auditoria de ações",
+      "A mesma API e o mesmo banco atendem também o OMS Logística, o app de pedidos de transporte",
       "Backup diário automático do banco com GitHub Actions",
     ],
     category: "sistema",
@@ -214,7 +226,67 @@ export const projects: Project[] = [
     liveUrl: "https://lucasdpr.github.io/oficina-oms/",
   },
   {
+    slug: "logistica",
+    real: true,
+    title: "OMS Logística",
+    headline: "Pedidos de caminhão e carreta pelo celular, da aprovação à entrega.",
+    description:
+      "PWA da logística interna, sobre a mesma API e o mesmo banco da OMS: quem precisa de transporte pede pelo celular, e a equipe da logística aprova, sugere outro horário ou recusa, e depois marca a saída e a entrega. Usa o mesmo login da OMS, e quem não tem conta pede cadastro pelo próprio app. O front é HTML, CSS e JavaScript puro, sem framework nem etapa de build.",
+    highlights: [
+      "Pedido em 4 passos, com atalho para repetir um anterior e uma grade que mostra os horários já ocupados ou disputados",
+      "A logística aprova, recusa com motivo ou sugere outro horário, que a pessoa aceita ou recusa no app; o choque com outro pedido aparece no próprio cartão",
+      "Acompanhamento do transporte (aprovado, saiu, entregue) com notificação push a cada etapa",
+      "Sem sinal, o pedido fica guardado no aparelho e é enviado sozinho quando a conexão volta",
+      "Visão do dia para a logística, histórico com filtros e exportação para planilha, e um quadro de transportes para a TV do escritório",
+      "Modo treino no primeiro acesso: a pessoa faz um pedido de mentira, guiada passo a passo, sem enviar nada",
+    ],
+    category: "sistema",
+    year: "2026",
+    tags: ["JavaScript", "PWA", "Service Worker", "Web Push", "FastAPI", "PostgreSQL", "Neon", "Render"],
+    accent: "#ff8a1f",
+    // Contados no app (js/app.js): chamadas distintas a /api/logistica/* (método + rota);
+    // o front não tem package.json nem script externo.
+    stats: [
+      { value: "29", label: "endpoints só da logística" },
+      { value: "4", label: "passos para pedir" },
+      { value: "0", label: "dependências no front" },
+    ],
+    screenshot: "/projetos/logistica.jpg",
+    gallery: ["/projetos/logistica-celular.jpg", "/projetos/logistica-decidir.jpg", "/projetos/logistica-quadro.jpg"],
+    note: "Sistema interno · prints com dados fictícios",
+  },
+  {
+    slug: "orbita",
+    title: "Órbita",
+    headline: "Site de comunidade integrado ao Discord: login, bingo ao vivo e bot de aniversários.",
+    description:
+      "Site público de uma comunidade LGBTQIAPN+ brasileira no Discord, ligado ao próprio servidor: membros e impulsos ao vivo, eventos, calendário anual, aniversariantes e apoiadores. Por trás, funções serverless conversam com a API do Discord e guardam o estado em mensagens do próprio bot, sem banco de dados.",
+    highlights: [
+      "Login com Discord (OAuth2, só nome e foto) e sessão em cookie assinado com HMAC-SHA256",
+      "Rota de interações do Discord com assinatura Ed25519 conferida: botão, janela e o comando /aniversario",
+      "Bingo ao vivo: cartela gerada pelo ID da conta e conferida no servidor; só a staff sorteia",
+      "Aniversários guardados num canal escondido e parabéns diário por rotina agendada (cron), sem repetir no mesmo dia",
+      "Trilha sonora própria gerada em Python (NumPy), com loop sem emenda",
+    ],
+    category: "sistema",
+    year: "2026",
+    tags: ["JavaScript", "Vercel Functions", "Discord API", "OAuth2", "HTML5", "CSS3", "Python"],
+    accent: "#d946ef",
+    // Contados no repositório: rotas em api/ (arquivos com "_" são módulos, não rotas).
+    stats: [
+      { value: "5", label: "funções serverless" },
+      { value: "0", label: "banco de dados: estado no Discord" },
+      { value: "OAuth2", label: "login com Discord" },
+    ],
+    screenshot: "/projetos/orbita.jpg",
+    showcase: "/projetos/orbita-completo.jpg",
+    gallery: ["/projetos/orbita-eventos.jpg", "/projetos/orbita-calendario.jpg"],
+    liveUrl: "https://orbita-blue-psi.vercel.app/",
+    repoUrl: "https://github.com/lucasdpr/Orbita-",
+  },
+  {
     slug: "abastecimento",
+    real: true,
     title: "Central de Abastecimento",
     headline: "Um painel inteligente em cima das planilhas do SAP.",
     problem:
@@ -236,6 +308,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pass-line",
+    real: true,
     title: "Pass-Line",
     headline: "Fichas de medição em papel viraram um app que funciona offline.",
     problem:
@@ -255,30 +328,33 @@ export const projects: Project[] = [
     note: "Sistema interno · demonstração sob pedido",
   },
   {
-    slug: "economy-bot",
-    title: "Economy Bot",
-    headline: "Bot de Discord com economia, loja e painel web.",
+    slug: "bad-luck",
+    real: true,
+    title: "Bad Luck Tattoo & Piercing",
+    headline: "Estúdio de tattoo e piercing com explorador interativo e agendamento pelo WhatsApp.",
     description:
-      "Bot de economia para servidores do Discord com carteira, banco, loja de cargos e ranking, e um site onde os administradores entram com a conta do Discord para gerenciar tudo.",
+      "Site para o estúdio Bad Luck, de Barra Mansa (RJ), com uma área para piercing e outra para tattoo. Cada parte tem uma interação própria e o agendamento monta a mensagem e envia para o WhatsApp de quem vai atender.",
     highlights: [
-      "13 comandos de barra (/) com recompensas, transferências, roubo e banco",
-      "Login com Discord (OAuth2) e painel de gestão da loja e da moeda por servidor",
-      "Página pública de ranking e loja de cada servidor",
-      "Plano Premium por servidor, ativado pelo painel do dono do bot",
+      "Explorador com mapas ilustrados e pontos clicáveis por região do corpo",
+      "Vitrine com 50 joias em 6 categorias: filtro, zoom e botão \"Separar\", que leva a joia junto no agendamento",
+      "Agendamento passo a passo com um celular que mostra a mensagem sendo montada ao vivo",
+      "Mensagem vai para o WhatsApp de quem atende: piercing, tattoo ou as duas, cada uma para a pessoa certa",
+      "Portfólio com filtro por estilo e um baralho que sorteia a próxima tattoo",
     ],
-    category: "sistema",
+    category: "site",
     year: "2026",
-    tags: ["Node.js", "discord.js", "Express", "EJS", "SQLite", "OAuth2", "Render"],
-    accent: "#6366f1",
-    stats: [{ value: "13", label: "comandos de barra" }],
-    screenshot: "/projetos/economy-bot.jpg",
-    showcase: "/projetos/economy-bot-completo.jpg",
-    gallery: ["/projetos/economy-bot-ranking.jpg"],
-    repoUrl: "https://github.com/lucasdpr/economy-bot",
-    note: "Prints com dados de demonstração",
+    tags: ["HTML5", "CSS3", "JavaScript", "Vercel"],
+    accent: "#e11d48",
+    screenshot: "/projetos/bad-luck.jpg",
+    showcase: "/projetos/bad-luck-completo.jpg",
+    gallery: ["/projetos/bad-luck-piercing.jpg", "/projetos/bad-luck-agendamento.jpg", "/projetos/bad-luck-tattoo.jpg"],
+    liveUrl: "https://badlucktattoepiercing.vercel.app/",
+    repoUrl: "https://github.com/lucasdpr/badlucktattoepiercing",
+    note: "Fotos provisórias",
   },
   {
     slug: "noctun",
+    real: true,
     title: "Noctun Tarot",
     headline: "Site de leituras de tarot com loja e pedido pelo WhatsApp.",
     description:
@@ -298,6 +374,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rts-epi",
+    real: true,
     title: "RTS EPI",
     headline: "Catálogo digital: meu primeiro projeto vendido como freelancer.",
     description:
@@ -314,6 +391,7 @@ export const projects: Project[] = [
   },
   {
     slug: "oficina-do-ar",
+    real: true,
     title: "Oficina do Ar",
     headline: "Site institucional em produção, com domínio próprio.",
     description:
@@ -324,6 +402,35 @@ export const projects: Project[] = [
     accent: "#0ea5e9",
     screenshot: "/projetos/oficina-do-ar.jpg",
     liveUrl: "https://oficinadoar.xyz",
+  },
+  {
+    slug: "casa-de-mainha",
+    title: "Casa de Mainha",
+    headline: "Cafeteria e confeitaria: cardápio por categoria, mapa e contato pelo WhatsApp.",
+    description:
+      "Projeto de demonstração de site para cafeteria e confeitaria, com identidade afetiva (azulejos, fotos em polaroide e letra manuscrita): cardápio em abas por categoria, como chegar com mapa e contato direto pelo WhatsApp.",
+    category: "site",
+    year: "2026",
+    tags: ["HTML5", "CSS3", "JavaScript"],
+    accent: "#9f1239",
+    screenshot: "/projetos/casa-de-mainha.jpg",
+    gallery: ["/projetos/casa-de-mainha-cardapio.jpg"],
+    note: "Projeto de demonstração · sem link público",
+  },
+  {
+    slug: "barro",
+    title: "Barro Interiores",
+    headline: "Estúdio de interiores apresentado por uma paleta de quatro tons de terra.",
+    description:
+      "Projeto de demonstração: site de apresentação para um estúdio de interiores, com manifesto, cinco ambientes de um mesmo apartamento e a paleta de quatro tons que se repete em cada projeto. Direção de arte com tipografia serifada, cores de terra e imagens grandes.",
+    category: "site",
+    year: "2026",
+    tags: ["HTML5", "CSS3", "JavaScript"],
+    accent: "#9c4a34",
+    screenshot: "/projetos/barro.jpg",
+    gallery: ["/projetos/barro-ambientes.jpg", "/projetos/barro-paleta.jpg"],
+    repoUrl: "https://github.com/lucasdpr/tons-de-terra-guilherme-",
+    note: "Projeto de demonstração",
   },
   {
     slug: "brasa-da-vila",
@@ -351,10 +458,11 @@ export const timeline: TimelineItem[] = [
       "RTS EPI, catálogo digital e meu primeiro projeto vendido, e o site da Oficina do Ar, no ar com domínio próprio.",
   },
   {
-    period: "2025 - 2026",
-    title: "OMS - gestão da manutenção industrial",
+    period: "2025 – 2026",
+    title: "OMS — gestão da manutenção industrial",
     place: "Python, FastAPI, PostgreSQL e PWA",
-    description: "API com 120+ endpoints, painel em tempo real do desgaste das peças, visualização 3D das máquinas e laudos em PDF.",
+    description:
+      "API com 120+ endpoints, painel em tempo real do desgaste das peças, visualização 3D das máquinas e laudos em PDF. Em 2026, a mesma API passou a atender o app de logística.",
   },
   {
     period: "2026",
@@ -363,9 +471,96 @@ export const timeline: TimelineItem[] = [
     description: "Painel sobre as planilhas do SAP com assistente de IA, app de medição que funciona sem internet e uma plataforma de busca em documentos com IA (RAG).",
   },
   {
+    period: "2026",
+    title: "Órbita e novos sites",
+    place: "Discord, funções serverless e negócios locais",
+    description:
+      "Site da comunidade Órbita integrado ao Discord (login, bingo ao vivo e rotinas agendadas), sites para o estúdio Bad Luck e para o Noctun Tarot, e demos para cafeteria e estúdio de interiores.",
+  },
+  {
     period: "Atual",
     title: "Engenharia de Software",
     place: "Centro Universitário de Barra Mansa (UBM), 6º período",
     description: "Conclusão prevista para 2027.",
   },
 ];
+
+/** Como eu trabalho (aparece no "Sobre"). */
+export const workflow = [
+  {
+    title: "Entender",
+    description: "Converso com quem vai usar e entendo o processo de verdade antes de escrever a primeira linha de código.",
+  },
+  {
+    title: "Planejar",
+    description: "Modelo o banco de dados e a arquitetura a partir do fluxo real de trabalho, não do que parece bonito no papel.",
+  },
+  {
+    title: "Construir",
+    description: "Entregas pequenas, versionadas no Git e testadas, validando com quem usa a cada etapa.",
+  },
+  {
+    title: "Entregar",
+    description: "Publico, documento e acompanho o uso real. O projeto não termina no deploy.",
+  },
+];
+
+export type CapabilityDemo = "dashboard" | "offline" | "sites" | "assistant" | "integrations";
+
+/** O que eu sei fazer: cada item aponta para projetos reais (pelos slugs). */
+export const capabilities: {
+  demo: CapabilityDemo;
+  title: string;
+  description: string;
+  usedIn: string[];
+  stack: string[];
+}[] = [
+  {
+    demo: "dashboard",
+    title: "Sistemas completos, do banco à interface",
+    description: "API REST, banco relacional, painéis com indicadores, auditoria e controle de acesso por perfil.",
+    usedIn: ["nexus", "oms", "abastecimento"],
+    stack: ["FastAPI", "Next.js", "PostgreSQL", "Recharts"],
+  },
+  {
+    demo: "offline",
+    title: "Apps que funcionam offline",
+    description: "PWAs instaláveis que salvam os dados no aparelho e sincronizam quando a conexão volta.",
+    usedIn: ["pass-line", "logistica", "oms"],
+    stack: ["Service Worker", "Dexie.js", "Supabase"],
+  },
+  {
+    demo: "assistant",
+    title: "IA integrada ao sistema",
+    description: "Respostas que consultam o banco e citam a fonte: busca em documentos com RAG e assistente que encontra ordens, pedidos e fornecedores.",
+    usedIn: ["nexus", "abastecimento"],
+    stack: ["RAG", "pgvector", "LLMs", "PostgreSQL"],
+  },
+  {
+    demo: "integrations",
+    title: "Integrações e bots",
+    description: "Bots e sites que conversam com plataformas de terceiros: login com OAuth2, comandos e botões no Discord, assinaturas conferidas e rotinas agendadas.",
+    usedIn: ["orbita"],
+    stack: ["Discord API", "OAuth2", "Node.js", "Serverless"],
+  },
+  {
+    demo: "sites",
+    title: "Sites responsivos",
+    description: "Sites e catálogos pensados primeiro pro celular, com contato direto pelo WhatsApp.",
+    usedIn: ["bad-luck", "rts-epi", "oficina-do-ar"],
+    stack: ["HTML", "CSS", "JavaScript"],
+  },
+];
+
+/** Números de destaque, todos contados a partir do conteúdo acima. */
+export function getFacts() {
+  const live = projects.filter((project) => project.liveUrl).length;
+  const real = projects.filter((project) => project.real).length;
+  return [
+    // Contado no código da API da OMS (routers/*.py): 122 rotas em out/2026.
+    { value: "120+", label: "endpoints na API da OMS" },
+    { value: String(projects.length), label: `projetos, ${real} para demandas reais` },
+    { value: String(live), label: "projetos no ar" },
+    { value: "2027", label: "formatura em Eng. de Software" },
+  ];
+}

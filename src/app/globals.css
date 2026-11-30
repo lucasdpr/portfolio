@@ -1,249 +1,969 @@
 @import "tailwindcss";
 
-/* Tailwind v4: make the `dark:` variant respond to a class instead of only
-   the OS preference, so the theme toggle (next-themes) actually works. */
+/* O tema escuro é ligado por classe (next-themes), não só pela preferência do sistema. */
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* ---- Design tokens -------------------------------------------------- */
-/* Light theme (default values on :root) */
+/* ==========================================================================
+   Tokens
+   ========================================================================== */
+
 :root {
-  --background: #fafafa;
+  --bg: #fafaf9;
   --surface: #ffffff;
-  --surface-elevated: #f4f4f5;
-  --foreground: #18181b;
-  --muted: #71717a;
-  --border: #e4e4e7;
-  --accent: #0891b2;
-  --accent-foreground: #ffffff;
-  --glow: rgba(8, 145, 178, 0.28);
-  --accent-2: #7c3aed;
-  --accent-3: #db2777;
+  --surface-2: #f3f3f2;
+  --line: rgb(9 9 11 / 0.09);
+  --line-strong: rgb(9 9 11 / 0.16);
+  --fg: #0b0c0e;
+  --muted: #55585f;
+  /* Texto terciário (endereços, avisos): ainda passa 4,5:1 em todas as superfícies. */
+  --subtle: #6b6e75;
+  --accent: #0a7f99;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(10 127 153 / 0.1);
+  --ok: #166534;
+  --warn: #92400e;
   --danger: #b91c1c;
+  --window: #f6f6f5;
+  --shadow-lg: 0 1px 2px rgb(0 0 0 / 0.04), 0 24px 48px -24px rgb(0 0 0 / 0.18);
+  color-scheme: light;
 }
 
-/* Dark theme (default aesthetic for this portfolio) */
 .dark {
-  --background: #09090b;
-  --surface: #111113;
-  --surface-elevated: #18181b;
-  --foreground: #f4f4f5;
-  --muted: #a1a1aa;
-  --border: #27272a;
-  --accent: #22d3ee;
-  --accent-foreground: #09090b;
-  --glow: rgba(34, 211, 238, 0.35);
-  --accent-2: #a78bfa;
-  --accent-3: #f472b6;
+  --bg: #0a0a0b;
+  --surface: #0f1011;
+  --surface-2: #151618;
+  --line: rgb(255 255 255 / 0.08);
+  --line-strong: rgb(255 255 255 / 0.14);
+  --fg: #ededee;
+  --muted: #9b9da3;
+  --subtle: #82858c;
+  --accent: #3ccfe6;
+  --accent-fg: #061317;
+  --accent-soft: rgb(60 207 230 / 0.12);
+  --ok: #4ade80;
+  --warn: #fbbf24;
   --danger: #f87171;
+  --window: #0c0d0f;
+  --shadow-lg: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 30px 60px -30px rgb(0 0 0 / 0.7);
+  color-scheme: dark;
 }
 
 @theme inline {
-  --color-background: var(--background);
+  --color-bg: var(--bg);
   --color-surface: var(--surface);
-  --color-surface-elevated: var(--surface-elevated);
-  --color-foreground: var(--foreground);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-fg: var(--fg);
   --color-muted: var(--muted);
-  --color-border: var(--border);
+  --color-subtle: var(--subtle);
   --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-accent-2: var(--accent-2);
-  --color-accent-3: var(--accent-3);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
   --color-danger: var(--danger);
-  --font-sans: var(--font-sans);
-  --font-mono: var(--font-mono);
+  --color-window: var(--window);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Sem scroll-behavior: smooth aqui — quem suaviza a rolagem é o Lenis
-   (ver components/ui/smooth-scroll.tsx), e os dois juntos brigam. */
+/* ==========================================================================
+   Base
+   ========================================================================== */
 
-/* A intro some de vez quando já foi vista nesta sessão (ver lib/intro.ts). */
-html[data-intro="skip"] .preloader {
-  display: none;
+html {
+  /* Âncoras (#projetos) rolam suave; a troca de página continua instantânea
+     graças ao data-scroll-behavior="smooth" no <html> (ver layout.tsx). */
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--line-strong) transparent;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-sans), system-ui, sans-serif;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "ss01", "ss03";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
 ::selection {
   background: var(--accent);
-  color: var(--accent-foreground);
+  color: var(--accent-fg);
 }
 
-/* Slim, theme-matched scrollbar (webkit browsers) */
-::-webkit-scrollbar {
-  width: 10px;
-}
-::-webkit-scrollbar-track {
-  background: var(--background);
-}
-::-webkit-scrollbar-thumb {
-  background: var(--border);
-  border-radius: 999px;
-  border: 2px solid var(--background);
-}
-::-webkit-scrollbar-thumb:hover {
-  background: var(--muted);
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-/* Reduced motion: collapse every animation/transition to instant. */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+/* Altura do cabeçalho fixo: a âncora não fica escondida atrás dele. */
+[id] {
+  scroll-margin-top: 5rem;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* Modal aberto (paleta, galeria): a página por baixo não rola. */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   Componentes
+   ========================================================================== */
+
+@layer components {
+  /* Largura do conteúdo. As linhas verticais da grade ficam nas bordas dela. */
+  .shell {
+    width: 100%;
+    max-width: 1240px;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  @media (min-width: 640px) {
+    .shell {
+      padding-inline: 2rem;
+    }
+  }
+  @media (min-width: 1024px) {
+    .shell {
+      padding-inline: 3rem;
+    }
+  }
+
+  /* Marcadores "+" onde a linha de uma seção cruza as linhas da grade. */
+  .cross {
+    position: relative;
+  }
+  .cross::before,
+  .cross::after {
+    content: "";
+    position: absolute;
+    top: -6px;
+    width: 11px;
+    height: 11px;
+    pointer-events: none;
+    background:
+      linear-gradient(var(--line-strong), var(--line-strong)) center / 1px 100% no-repeat,
+      linear-gradient(var(--line-strong), var(--line-strong)) center / 100% 1px no-repeat;
+  }
+  .cross::before {
+    left: -6px;
+  }
+  .cross::after {
+    right: -6px;
+  }
+  @media (max-width: 1023px) {
+    .cross::before,
+    .cross::after {
+      display: none;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .display {
+    font-size: clamp(2.65rem, min(1.2rem + 5.6vw, 11.5vh), 6rem);
+    font-weight: 600;
+    line-height: 0.95;
+    letter-spacing: -0.048em;
+  }
+
+  .h2 {
+    font-size: clamp(2.1rem, 1.35rem + 2.7vw, 3.5rem);
+    font-weight: 600;
+    line-height: 1.02;
+    letter-spacing: -0.038em;
+  }
+
+  .lead {
+    font-size: clamp(1.05rem, 0.98rem + 0.35vw, 1.22rem);
+    line-height: 1.6;
+    color: var(--muted);
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    height: 2.75rem;
+    padding-inline: 1.1rem;
+    border-radius: 10px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    white-space: nowrap;
+    transition:
+      background-color 0.2s,
+      border-color 0.2s,
+      color 0.2s,
+      opacity 0.2s,
+      transform 0.2s var(--ease-out-expo);
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn-primary {
+    background: var(--fg);
+    color: var(--bg);
+  }
+  .btn-primary:hover {
+    opacity: 0.88;
+  }
+  .btn-accent {
+    background: var(--accent);
+    color: var(--accent-fg);
+  }
+  .btn-accent:hover {
+    opacity: 0.9;
+  }
+  .btn-ghost {
+    border: 1px solid var(--line-strong);
+    background: color-mix(in oklab, var(--surface) 60%, transparent);
+    color: var(--fg);
+  }
+  .btn-ghost:hover {
+    background: var(--surface-2);
+    border-color: color-mix(in oklab, var(--fg) 30%, transparent);
+  }
+  .btn-icon {
+    width: 2.75rem;
+    padding-inline: 0;
+  }
+
+  /* Cor do projeto como texto: misturada com a cor do texto para manter
+     contraste AA nos dois temas (o âmbar puro some no fundo claro). */
+  .text-project {
+    color: color-mix(in oklab, var(--project) 62%, var(--fg));
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 0.2rem 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    background: color-mix(in oklab, var(--surface) 70%, transparent);
+  }
+
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.15rem;
+    border: 1px solid var(--line-strong);
+    border-bottom-width: 2px;
+    border-radius: 5px;
+    padding: 0 0.35rem;
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    line-height: 1.35rem;
+    color: var(--muted);
+  }
+
+  /* Janela de navegador que emoldura os prints dos projetos. */
+  .window {
+    overflow: hidden;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--window);
+    box-shadow: var(--shadow-lg);
   }
 }
 
-/* Grão fixo sobre a página inteira, sutil, só pra tirar o "chapado" do
-   fundo escuro. Nunca aplicado em containers que rolam (ver layout.tsx). */
-.grain-overlay {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  opacity: 0.035;
-  mix-blend-mode: overlay;
-}
-
-/* Grade de pontos decorativa atrás do Hero. */
-.dot-grid {
-  background-image: radial-gradient(circle, var(--border) 1px, transparent 1px);
-  background-size: 28px 28px;
-  mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent);
-  -webkit-mask-image: radial-gradient(ellipse 60% 60% at 50% 40%, black, transparent);
-}
-
-/* Continuous marquee used once, by the tech-stack strip. */
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-.animate-marquee {
-  animation: marquee-scroll 32s linear infinite;
-}
-.animate-marquee-reverse {
-  animation: marquee-scroll 38s linear infinite reverse;
-}
-@media (prefers-reduced-motion: reduce) {
-  .animate-marquee,
-  .animate-marquee-reverse {
-    animation: none;
-  }
-}
-
-/* ---- Efeitos -------------------------------------------------------- */
-
-/* Texto com gradiente animado (usado nas palavras em destaque). */
-.text-gradient {
-  background: linear-gradient(100deg, var(--accent), var(--accent-2), var(--accent-3), var(--accent));
-  background-size: 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: gradient-pan 8s linear infinite;
-}
-@keyframes gradient-pan {
-  to {
-    background-position: 300% 0;
-  }
-}
-
-/* Blobs de luz desfocados que flutuam atrás do Hero. */
-.aurora-blob {
+/* Fundo do topo em CSS: aparece enquanto o shader carrega e fica de vez
+   se o aparelho não tiver WebGPU nem WebGL2. Mesmo horizonte do shader. */
+.field-fallback {
+  --horizon: 56%;
   position: absolute;
-  border-radius: 999px;
-  filter: blur(90px);
-  opacity: 0.45;
-  will-change: transform;
-  animation: aurora-float 18s ease-in-out infinite alternate;
+  inset: 0;
+  overflow: hidden;
 }
-:root:not(.dark) .aurora-blob {
-  opacity: 0.25;
+@media (max-aspect-ratio: 17 / 20) {
+  .field-fallback {
+    --horizon: 74%;
+  }
 }
-@keyframes aurora-float {
-  0% {
-    transform: translate3d(0, 0, 0) scale(1);
+.field-fallback::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: var(--horizon);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in oklab, var(--accent) 70%, transparent) 50%, transparent);
+  box-shadow: 0 0 28px 3px color-mix(in oklab, var(--accent) 30%, transparent);
+}
+.field-fallback::after {
+  content: "";
+  position: absolute;
+  left: -60%;
+  right: -60%;
+  top: var(--horizon);
+  height: 140%;
+  background-image: radial-gradient(circle, color-mix(in oklab, var(--fg) 45%, transparent) 1.3px, transparent 2px);
+  background-size: 26px 26px;
+  transform: perspective(360px) rotateX(72deg);
+  transform-origin: top center;
+  mask-image: linear-gradient(to bottom, transparent, #000 40%);
+}
+
+/* ==========================================================================
+   Movimento
+   ========================================================================== */
+
+/* Entrada do topo da página: roda uma vez, no carregamento, sem JavaScript. */
+@keyframes enter {
+  from {
+    opacity: 0;
+    translate: 0 14px;
+    filter: blur(6px);
   }
-  50% {
-    transform: translate3d(8%, -6%, 0) scale(1.15);
+}
+.enter {
+  animation: enter 0.9s var(--ease-out-expo) both;
+  animation-delay: calc(var(--d, 0) * 1ms);
+}
+/* O título (maior elemento da tela, o "LCP") entra só com movimento: se
+   começasse invisível, o Chrome não o contaria como pintado na hora. */
+@keyframes enter-title {
+  from {
+    translate: 0 18px;
   }
-  100% {
-    transform: translate3d(-6%, 8%, 0) scale(0.95);
+}
+.enter-title {
+  animation: enter-title 1s var(--ease-out-expo) both;
+}
+
+/* Revelação ligada à rolagem (CSS scroll-driven animations, Baseline 2026).
+   Só movimento, sem opacidade: o texto nunca fica "apagado" (contraste
+   sempre AA), mesmo parado no meio da entrada. Sem suporte, nada muda. */
+@keyframes rise {
+  from {
+    translate: 0 36px;
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 90%;
   }
 }
 
-/* Borda com brilho girando (conic-gradient) — cards em destaque. */
-@property --border-angle {
-  syntax: "<angle>";
-  inherits: false;
-  initial-value: 0deg;
-}
-.glow-border {
+/* ---- Vida: luz que segue o mouse, prints que rolam, logos e números ---- */
+
+/* Luz que segue o mouse (as coordenadas vêm de components/ui/spotlight.tsx).
+   --spot é a cor da luz: a do projeto nos cards, o acento no resto. */
+.spotlight {
   position: relative;
   isolation: isolate;
 }
-.glow-border::before {
+.spotlight::before,
+.spotlight::after {
   content: "";
   position: absolute;
-  inset: -1px;
-  z-index: -1;
+  inset: 0;
   border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.4s;
+}
+.spotlight::before {
+  z-index: -1;
+  background: radial-gradient(
+    480px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--spot, var(--accent)) 14%, transparent),
+    transparent 62%
+  );
+}
+/* A borda acende perto do mouse. */
+.spotlight::after {
+  z-index: 2;
   padding: 1px;
-  background: conic-gradient(
-    from var(--border-angle),
-    transparent 0deg,
-    var(--accent) 60deg,
-    var(--accent-2) 120deg,
-    transparent 180deg,
-    transparent 360deg
+  background: radial-gradient(
+    320px circle at var(--mx, 50%) var(--my, 0%),
+    color-mix(in oklab, var(--spot, var(--accent)) 70%, transparent),
+    transparent 65%
   );
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
-  animation: border-spin 6s linear infinite;
 }
-@keyframes border-spin {
+@media (hover: hover) {
+  .spotlight:hover::before,
+  .spotlight:hover::after {
+    opacity: 1;
+  }
+}
+
+/* Print da página inteira rolando dentro do card no hover (unidades de
+   container: 100cqh = altura da moldura, seja qual for o tamanho do card). */
+.preview-frame {
+  container-type: size;
+}
+@keyframes preview-pan {
+  0%,
+  10% {
+    translate: 0 0;
+  }
+  90%,
+  100% {
+    translate: 0 calc(-100% + 100cqh);
+  }
+}
+@media (hover: hover) {
+  .group:hover .preview-pan {
+    animation: preview-pan 9s ease-in-out infinite alternate;
+  }
+}
+
+/* Moldura que "abre" ao entrar na tela. */
+@keyframes clip-in {
+  from {
+    clip-path: inset(7% 5% 7% 5% round 14px);
+  }
   to {
-    --border-angle: 360deg;
+    clip-path: inset(0 round 12px);
+  }
+}
+@supports (animation-timeline: view()) {
+  .reveal-clip {
+    animation: clip-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 75%;
   }
 }
 
-/* Letreiro gigante com contorno (faixa de CTA antes do contato). */
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px var(--muted);
+/* Palavra que gira no topo: 5 palavras + a primeira repetida, para emendar. */
+.rotator {
+  display: inline-grid;
+  height: 1.3em;
+  overflow: hidden;
+  vertical-align: bottom;
 }
-
-@media (prefers-reduced-motion: reduce) {
-  .text-gradient,
-  .aurora-blob,
-  .glow-border::before {
-    animation: none;
+.rotator-track {
+  display: flex;
+  flex-direction: column;
+  animation: rotate-words 12.5s cubic-bezier(0.7, 0, 0.2, 1) infinite;
+}
+.rotator-track > span {
+  height: 1.3em;
+  line-height: 1.3em;
+  white-space: nowrap;
+}
+@keyframes rotate-words {
+  0%,
+  16% {
+    translate: 0 0;
+  }
+  20%,
+  36% {
+    translate: 0 -1.3em;
+  }
+  40%,
+  56% {
+    translate: 0 -2.6em;
+  }
+  60%,
+  76% {
+    translate: 0 -3.9em;
+  }
+  80%,
+  96% {
+    translate: 0 -5.2em;
+  }
+  100% {
+    translate: 0 -6.5em;
   }
 }
 
-/* Tela do celular rolando sozinha (demo da seção de serviços). O conteúdo
-   é duplicado, então -50% volta exatamente ao começo sem pulo. */
+/* Faixa de logos andando (pausa no hover). */
+@keyframes marquee {
+  to {
+    translate: -50% 0;
+  }
+}
+.marquee {
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 3rem;
+  animation: marquee 48s linear infinite;
+}
+.marquee-track.is-reverse {
+  animation-direction: reverse;
+  animation-duration: 56s;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+/* Números do topo contando (inteiro animado com @property). O número real
+   fica no HTML para leitor de tela e para navegadores mais antigos. */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+@keyframes countup {
+  from {
+    --n: var(--from, 0);
+  }
+}
+.countup-anim {
+  display: none;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .countup-text {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+    .countup-anim {
+      display: inline;
+      --n: var(--to);
+      counter-reset: n var(--n);
+      animation: countup 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.5s both;
+    }
+    .countup-anim::after {
+      content: counter(n) attr(data-suffix);
+    }
+  }
+}
+
+@keyframes ping {
+  75%,
+  100% {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+.pulse {
+  position: relative;
+}
+.pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: inherit;
+  animation: ping 2.2s cubic-bezier(0, 0, 0.2, 1) infinite;
+}
+
+/* Barras do painel de exemplo: só transform, roda na GPU. */
+@keyframes bar {
+  50% {
+    transform: scaleY(var(--to));
+  }
+}
+.demo-bar {
+  transform: scaleY(var(--from));
+  transform-origin: bottom;
+  animation: bar 4.2s ease-in-out infinite;
+  animation-delay: calc(var(--i) * -0.35s);
+}
+
+/* Demo offline: alterna "sem sinal" e "online" a cada 2,8s. */
+@keyframes net-off {
+  0%,
+  46% {
+    opacity: 1;
+  }
+  50%,
+  96% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+@keyframes net-on {
+  0%,
+  46% {
+    opacity: 0;
+  }
+  50%,
+  96% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+/* Estado parado (reduzir movimento): mostra o resultado final, sincronizado. */
+.net-off {
+  opacity: 0;
+  animation: net-off 5.6s infinite;
+  animation-delay: calc(var(--i, 0) * 0.18s);
+}
+.net-on {
+  opacity: 1;
+  animation: net-on 5.6s infinite;
+  animation-delay: calc(var(--i, 0) * 0.18s);
+}
+
+/* Demo do assistente: pergunta → digitando → resposta, em loop. */
+@keyframes chat-q {
+  0%,
+  6% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  10%,
+  92% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes chat-typing {
+  0%,
+  16% {
+    opacity: 0;
+  }
+  19%,
+  34% {
+    opacity: 1;
+  }
+  37%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes chat-a {
+  0%,
+  35% {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  40%,
+  92% {
+    opacity: 1;
+    translate: 0 0;
+  }
+  97%,
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes dot-bounce {
+  50% {
+    translate: 0 -3px;
+  }
+}
+/* Estado parado: pergunta e resposta visíveis, sem o "digitando". */
+.chat-q {
+  animation: chat-q 9s infinite;
+}
+.chat-typing {
+  opacity: 0;
+  animation: chat-typing 9s infinite;
+}
+.chat-typing span {
+  animation: dot-bounce 0.6s ease-in-out infinite;
+}
+.chat-typing span:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.chat-typing span:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.chat-a {
+  animation: chat-a 9s infinite;
+}
+
+/* Tela do celular rolando sozinha (conteúdo duplicado: -50% volta ao início). */
 @keyframes phone-scroll {
   to {
-    transform: translateY(-50%);
+    translate: 0 -50%;
   }
 }
-.animate-phone-scroll {
-  animation: phone-scroll 9s linear infinite;
+.phone-scroll {
+  animation: phone-scroll 10s linear infinite;
 }
+
+/* Print alto que "rola" dentro da janela conforme a página rola. Sem suporte
+   (ou com "reduzir movimento"), a janela vira uma área com rolagem própria. */
+@keyframes pan-y {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: 0 calc(-100% + var(--frame-h));
+  }
+}
+.scroll-pan-frame {
+  height: var(--frame-h);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .scroll-pan-frame {
+      overflow: hidden;
+      view-timeline: --pan block;
+    }
+    .scroll-pan {
+      animation: pan-y linear both;
+      animation-timeline: --pan;
+      animation-range: contain 0% contain 100%;
+    }
+  }
+}
+
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+    scale: 0.97;
+  }
+}
+.toast {
+  animation: toast-in 0.35s var(--ease-out-expo);
+}
+
+/* ---- Modais nativos (<dialog>) e popover, com entrada/saída em CSS ---- */
+
+dialog.modal {
+  margin: 0;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+}
+dialog.modal[open] {
+  opacity: 1;
+}
+@starting-style {
+  dialog.modal[open] {
+    opacity: 0;
+  }
+}
+dialog.modal::backdrop {
+  background: rgb(0 0 0 / 0);
+  backdrop-filter: blur(0);
+  transition:
+    background 0.2s,
+    backdrop-filter 0.2s,
+    overlay 0.2s allow-discrete,
+    display 0.2s allow-discrete;
+}
+dialog.modal[open]::backdrop {
+  background: rgb(0 0 0 / 0.55);
+  backdrop-filter: blur(6px);
+}
+@starting-style {
+  dialog.modal[open]::backdrop {
+    background: rgb(0 0 0 / 0);
+    backdrop-filter: blur(0);
+  }
+}
+dialog.modal .modal-panel {
+  transition:
+    translate 0.25s var(--ease-out-expo),
+    scale 0.25s var(--ease-out-expo);
+}
+dialog.modal:not([open]) .modal-panel {
+  translate: 0 -10px;
+  scale: 0.98;
+}
+@starting-style {
+  dialog.modal[open] .modal-panel {
+    translate: 0 -10px;
+    scale: 0.98;
+  }
+}
+
+.menu-popover {
+  inset: auto;
+  top: 4rem;
+  left: 0;
+  right: 0;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: transparent;
+  color: inherit;
+  opacity: 0;
+  translate: 0 -8px;
+  transition:
+    opacity 0.2s,
+    translate 0.25s var(--ease-out-expo),
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+.menu-popover:popover-open {
+  opacity: 1;
+  translate: 0 0;
+}
+@starting-style {
+  .menu-popover:popover-open {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}
+
+/* ==========================================================================
+   View Transitions (React 19.3 <ViewTransition> + navegação do Next)
+   ========================================================================== */
+
+::view-transition {
+  pointer-events: none;
+}
+
+/* Print do projeto viaja do card para o topo da página do projeto. */
+::view-transition-group(.morph) {
+  animation-duration: 480ms;
+  animation-timing-function: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+::view-transition-image-pair(.morph) {
+  animation-name: via-blur;
+}
+@keyframes via-blur {
+  35% {
+    filter: blur(2px);
+  }
+}
+
+/* Direção da navegação: ir para um projeto desliza para a esquerda. */
+@keyframes vt-fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-slide {
+  from {
+    translate: var(--slide-offset) 0;
+  }
+}
+::view-transition-old(.nav-forward) {
+  --slide-offset: -48px;
+  animation:
+    150ms ease-in both vt-fade reverse,
+    380ms cubic-bezier(0.6, 0, 0.2, 1) both vt-slide reverse;
+}
+::view-transition-new(.nav-forward) {
+  --slide-offset: 48px;
+  animation:
+    220ms ease-out 120ms both vt-fade,
+    380ms cubic-bezier(0.6, 0, 0.2, 1) both vt-slide;
+}
+::view-transition-old(.nav-back) {
+  --slide-offset: 48px;
+  animation:
+    150ms ease-in both vt-fade reverse,
+    380ms cubic-bezier(0.6, 0, 0.2, 1) both vt-slide reverse;
+}
+::view-transition-new(.nav-back) {
+  --slide-offset: -48px;
+  animation:
+    220ms ease-out 120ms both vt-fade,
+    380ms cubic-bezier(0.6, 0, 0.2, 1) both vt-slide;
+}
+
+/* O cabeçalho fica parado enquanto o conteúdo desliza. */
+::view-transition-group(site-header) {
+  animation: none;
+  z-index: 100;
+}
+::view-transition-old(site-header) {
+  display: none;
+}
+::view-transition-new(site-header) {
+  animation: none;
+}
+
+/* Troca de tema: o novo tema se espalha num círculo a partir do botão
+   (a animação em si é disparada em theme-toggle.tsx). */
+html.theme-vt .site-header {
+  view-transition-name: none;
+}
+html.theme-vt::view-transition-old(root),
+html.theme-vt::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+/* Enquanto o tema troca, as cores mudam de uma vez, sem transição. */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
+}
+
+/* ==========================================================================
+   Reduzir movimento: nada se move sozinho.
+   ========================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
-  .animate-phone-scroll {
-    animation: none;
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal,
+  .reveal-clip,
+  .scroll-pan,
+  .preview-pan,
+  .marquee-track,
+  .rotator-track {
+    animation: none !important;
+  }
+  ::view-transition-old(*),
+  ::view-transition-new(*),
+  ::view-transition-group(*) {
+    animation-duration: 0s !important;
+    animation-delay: 0s !important;
   }
 }

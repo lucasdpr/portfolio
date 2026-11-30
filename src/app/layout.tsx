@@ -1,40 +1,39 @@
 import type { Metadata, Viewport } from "next";
-import { Outfit, JetBrains_Mono } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
+import { SiteFooter } from "@/components/layout/site-footer";
+import { SiteHeader } from "@/components/layout/site-header";
 import { ThemeProvider } from "@/components/theme-provider";
 import { CommandPalette } from "@/components/ui/command-palette";
-import { CustomCursor } from "@/components/ui/custom-cursor";
-import { ScrollProgress } from "@/components/ui/scroll-progress";
 import { SkipLink } from "@/components/ui/skip-link";
-import { SmoothScroll } from "@/components/ui/smooth-scroll";
-import { Preloader } from "@/components/ui/preloader";
+import { Spotlight } from "@/components/ui/spotlight";
 import { Toaster } from "@/components/ui/toaster";
-import { introInitScript } from "@/lib/intro-script";
-import Script from "next/script";
-import "lenis/dist/lenis.css";
 import { profile, socialLinks } from "@/lib/data";
 import { SITE_URL } from "@/lib/site-url";
 import "./globals.css";
 
-const outfit = Outfit({
-  variable: "--font-sans",
+const geistSans = Geist({
+  variable: "--font-geist-sans",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-mono",
+// Sem preload: a mono só aparece em rótulos pequenos. Assim a banda inicial
+// fica para a Geist Sans, que desenha o título (o maior elemento da tela).
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  display: "swap",
+  preload: false,
 });
 
-const title = `${profile.fullName} · ${profile.role}`;
+const title = `${profile.shortName} · ${profile.role}`;
 const description = `${profile.role} (${profile.mainStack.join(", ")}). Sistemas web, APIs e PWAs offline em produção. Veja os projetos, baixe o currículo e entre em contato.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title,
+  title: { default: title, template: `%s · ${profile.shortName}` },
   description,
-  applicationName: `${profile.firstName}.dev`,
+  applicationName: profile.shortName,
   authors: [{ name: profile.fullName, url: SITE_URL }],
   creator: profile.fullName,
   keywords: [
@@ -47,24 +46,25 @@ export const metadata: Metadata = {
     "Barra Mansa",
     "Volta Redonda",
   ],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "pt_BR",
     url: "/",
-    siteName: `${profile.firstName}.dev`,
+    siteName: profile.shortName,
     title,
     description,
   },
   twitter: { card: "summary_large_image", title, description },
   robots: { index: true, follow: true },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: dark)", color: "#09090b" },
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0b" },
+    { media: "(prefers-color-scheme: light)", color: "#fafaf9" },
   ],
+  colorScheme: "dark light",
 };
 
 // Dados estruturados (schema.org): ajudam o Google a entender quem é a pessoa do site.
@@ -85,34 +85,32 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${outfit.variable} ${jetbrainsMono.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable}`}
+      // Rolagem suave nas âncoras, mas troca de página instantânea (Next 16).
+      data-scroll-behavior="smooth"
       suppressHydrationWarning
     >
-      <head>
-        {/* Sem JS, a intro nunca terminaria — some direto. */}
-        <noscript>
-          <style>{".preloader{display:none!important}"}</style>
-        </noscript>
-      </head>
-      <body className="min-h-screen antialiased">
-        <Script id="intro-init" strategy="beforeInteractive">
-          {introInitScript}
-        </Script>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-        />
+      <body className="min-h-screen">
+        {/* Sem disableTransitionOnChange: ele injeta e remove um <style> global a cada
+            carregamento (dois recálculos de estilo da página inteira). As transições
+            de cor são desligadas só na troca de tema, em theme-toggle.tsx. */}
         <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
           <SkipLink />
-          <Preloader />
-          <SmoothScroll />
-          <ScrollProgress />
-          {children}
+          <SiteHeader />
+          {/* Linhas verticais da grade, nas bordas da área de conteúdo. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed inset-y-0 left-1/2 z-0 hidden w-full max-w-[1240px] -translate-x-1/2 border-x border-line lg:block"
+          />
+          <main id="conteudo" tabIndex={-1} className="relative outline-none">
+            {children}
+          </main>
+          <SiteFooter />
           <CommandPalette />
           <Toaster />
-          <CustomCursor />
+          <Spotlight />
         </ThemeProvider>
-        <div aria-hidden="true" className="grain-overlay pointer-events-none fixed inset-0 z-[60]" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }} />
       </body>
     </html>
   );

@@ -1,11 +1,12 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
+import { profile } from "@/lib/data";
 
 const formatter = new Intl.DateTimeFormat("pt-BR", {
   hour: "2-digit",
   minute: "2-digit",
-  timeZone: "America/Sao_Paulo",
+  timeZone: profile.timeZone,
 });
 
 function subscribe(callback: () => void) {
@@ -13,8 +14,12 @@ function subscribe(callback: () => void) {
   return () => window.clearInterval(id);
 }
 
-/** Hora atual em Barra Mansa (horário de Brasília). Vazio no servidor. */
+/** Hora atual na cidade do perfil. No HTML do servidor sai "--:--". */
 export function LocalTime() {
   const time = useSyncExternalStore(subscribe, () => formatter.format(new Date()), () => "--:--");
-  return <span className="tabular-nums">{time}</span>;
+  return (
+    <time suppressHydrationWarning className="tabular-nums">
+      {time}
+    </time>
+  );
 }
