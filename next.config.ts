@@ -1,23 +1,46 @@
 import path from "node:path";
 import type { NextConfig } from "next";
 
-// Hospedado na Vercel (roda servidor Node de verdade), que serve o site na
-// raiz do domínio — por isso sem output/basePath/assetPrefix, diferente de
-// quando era publicado no GitHub Pages.
 const nextConfig: NextConfig = {
-  // Evita que o Turbopack suba até C:\Users\lucas procurando a raiz do
-  // projeto (há um package-lock.json solto por lá fora deste repositório).
+  // Evita que o Turbopack suba até a pasta do usuário procurando a raiz do
+  // projeto (há um package-lock.json solto fora deste repositório).
   turbopack: {
     root: path.join(__dirname),
   },
+
+  // React Compiler (estável): memoiza componentes automaticamente, sem
+  // useMemo/useCallback espalhados pelo código.
+  reactCompiler: true,
+
+  // Modelo recomendado pelo Next 16.4: HTML estático servido na hora e só o
+  // que é dinâmico (estatísticas do GitHub) cacheado com `use cache`.
+  cacheComponents: true,
+  partialPrefetching: true,
+
+  poweredByHeader: false,
+
   images: {
-    // GitHub Pages não roda o otimizador de imagem do Next (precisa de
-    // servidor). Sem isso, todo <Image> de fora do domínio quebraria.
-    unoptimized: true,
+    // Na Vercel o otimizador de imagem roda de verdade: os prints saem em
+    // AVIF/WebP e no tamanho certo para cada tela.
+    formats: ["image/avif", "image/webp"],
     remotePatterns: [
-      // Avatar real do GitHub (seção "GitHub, ao vivo").
-      { protocol: "https", hostname: "avatars.githubusercontent.com" },
+      // Avatar do GitHub (card "GitHub ao vivo").
+      { protocol: "https", hostname: "avatars.githubusercontent.com", pathname: "/u/**" },
     ],
+  },
+
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "X-Frame-Options", value: "DENY" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(), browsing-topics=()" },
+        ],
+      },
+    ];
   },
 };
 

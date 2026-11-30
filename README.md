@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Portfólio · Lucas Gabriel
 
-## Getting Started
+Portfólio de desenvolvedor full stack: projetos com página própria, stack, trajetória e contato.
+Feito para abrir rápido, funcionar em qualquer navegador e passar por auditoria de acessibilidade.
 
-First, run the development server:
+## Stack
+
+- **Next.js 16.4** (App Router, Turbopack) com **Cache Components** e Partial Prefetching
+- **React 19.3**: `<ViewTransition>` estável e **React Compiler** (memoização automática)
+- **TypeScript**, **Tailwind CSS 4.3**
+- **WebGPU** com shader WGSL escrito à mão (plano B em WebGL 2, sem three.js)
+- CSS moderno: animações ligadas à rolagem (`animation-timeline`), `<dialog>` e `popover` nativos com `@starting-style`
+- Ícones de marca locais (`simple-icons`, SVG no HTML) e Phosphor Icons
+
+## Destaques técnicos
+
+- **Fundo do topo na GPU.** Campo de pontos em perspectiva que reage ao mouse
+  (`src/components/home/field-*.ts`). Ordem de tentativa: WebGPU → WebGL 2 → versão em CSS.
+  Para de desenhar fora da tela e com a aba escondida, baixa a resolução se a GPU não acompanhar
+  e mostra um quadro parado com "reduzir movimento" ou GPU emulada por software.
+  Abra com `?render=webgl` para testar o plano B.
+- **Páginas de projeto estáticas** (`/projetos/[slug]`), cada uma com metadados, dados estruturados
+  e imagem de prévia de link próprios. O print do card "viaja" até o topo da página com View Transitions.
+- **Zero dependência de animação.** Revelações por rolagem, demos e modais são CSS. O JavaScript
+  no cliente fica restrito ao cabeçalho, à paleta de comandos (⌘K / Ctrl+K), ao tema e ao fundo WebGPU.
+- **Links antigos** (`/#projeto-nexus`) continuam funcionando e levam à página nova.
+
+## Qualidade (medido)
+
+| | Performance | Acessibilidade | Boas práticas | SEO |
+| --- | --- | --- | --- | --- |
+| Desktop (Lighthouse) | 100 | 100 | 100 | 100 |
+| Celular (Lighthouse, CPU 4× mais lenta, sem GPU) | 92–93 | 100 | 100 | 100 |
+
+axe-core (WCAG 2.2 AA): nenhuma violação na home e nas páginas de projeto, em tema claro e escuro.
+
+## Rodando
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # build de produção
+npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Variável opcional na Vercel: `GITHUB_TOKEN` (token só de leitura). Sem ele, o card "GitHub ao vivo"
+depende do limite da API pública e some se a busca falhar.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Estrutura
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+src/
+  app/                  rotas, layout, imagens de prévia (opengraph-image), sitemap, ícones
+    projetos/[slug]/    página de cada projeto
+  components/
+    home/               seções da home e o fundo WebGPU
+    layout/             cabeçalho, rodapé, tema
+    project/            galeria da página de projeto
+    ui/                 peças reutilizáveis (seção, janela, ícones, paleta, toasts)
+  lib/
+    data.ts             todo o conteúdo do site
+    projects.ts         projetos com imagens conferidas no servidor
+```
 
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Para trocar textos, projetos, foto ou currículo, veja [PERSONALIZAR.md](PERSONALIZAR.md).

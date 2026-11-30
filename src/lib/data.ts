@@ -1,19 +1,17 @@
 /**
  * Conteúdo central do portfólio.
  *
- * Este arquivo concentra praticamente tudo que é "seu": nome, bio, links,
- * tecnologias, projetos e trajetória. Edite aqui primeiro — a maior parte
- * do site vai se atualizar sozinha. O texto grande do topo da página
- * (headline do Hero) fica em `src/components/sections/hero.tsx`, porque
- * tem formatação própria (uma palavra em destaque).
+ * Quase tudo que é "seu" fica aqui: nome, textos, links, tecnologias,
+ * projetos, trajetória e habilidades. Edite este arquivo primeiro — a home,
+ * as páginas de projeto, o sitemap, a paleta de comandos e as prévias de
+ * link se atualizam sozinhos.
  */
-
-import { BASE_PATH } from "./site-config";
 
 export type SkillItem = {
   name: string;
-  /** Slug do Simple Icons (simpleicons.org). Deixe em branco se a
-   * tecnologia/prática não tiver um logo de marca (ex: "Design Responsivo"). */
+  /** Slug do Simple Icons (simpleicons.org). Precisa estar registrado em
+   * `src/components/ui/brand-icon.tsx`. Deixe em branco se a prática não
+   * tiver logo de marca (ex: "Design Responsivo"). */
   slug?: string;
 };
 
@@ -25,7 +23,7 @@ export type SkillCategory = {
 export type ProjectCategory = "sistema" | "site";
 
 export type Project = {
-  /** Identificador curto, usado no endereço do case (ex: #projeto-nexus). */
+  /** Identificador curto, usado no endereço da página (ex: /projetos/nexus). */
   slug: string;
   title: string;
   /** Frase curta que aparece em destaque no card. */
@@ -34,20 +32,19 @@ export type Project = {
   category: ProjectCategory;
   year: string;
   tags: string[];
-  /** Cor de destaque do projeto (luz da vitrine e detalhes do case). */
+  /** Cor de destaque do projeto (detalhes do card e da página). */
   accent: string;
   /** Caminho local (ex: "/projetos/oms.jpg") da imagem principal. Se o
-   * arquivo não existir em `public/projetos/`, a vitrine mostra uma arte gerada. */
+   * arquivo não existir em `public/projetos/`, aparece uma arte gerada. */
   screenshot?: string;
-  /** Print usado na vitrine dos sistemas, se for diferente do `screenshot`.
-   * Pode ser alto (página inteira): a tela "rola" dentro da janela conforme
-   * a pessoa rola a página. */
+  /** Print da página inteira (pode ser bem alto): na página do projeto ele
+   * "rola" dentro da janela conforme a pessoa rola a página. */
   showcase?: string;
-  /** Outras telas do projeto, mostradas na galeria do case. */
+  /** Outras telas do projeto, mostradas na galeria. */
   gallery?: string[];
   /** O problema real que o projeto resolveu (aparece antes da solução). */
   problem?: string;
-  /** O que o projeto tem de mais forte, em tópicos (aparece no case). */
+  /** O que o projeto tem de mais forte, em tópicos. */
   highlights?: string[];
   /** Números verificáveis do projeto (contados no código). */
   stats?: { value: string; label: string }[];
@@ -73,18 +70,30 @@ export type SocialLink = {
 
 export const profile = {
   fullName: "Lucas Gabriel de Paula Rafael",
+  shortName: "Lucas Gabriel",
   firstName: "Lucas",
   role: "Desenvolvedor Full Stack",
+  /** Título grande do topo da página. O "\u00a0" (espaço que não quebra)
+   * mantém "a operação" junto na mesma linha. */
+  headline: "Sistemas que tiram a\u00a0operação do papel.",
   tagline: "Transformo processos feitos no papel e em planilhas em sistemas web, APIs e apps que funcionam offline, com Python, FastAPI, Next.js e PostgreSQL.",
   bio: [
     "Construí sistemas completos para a manutenção de uma siderúrgica: uma API com 120+ endpoints, um painel em cima do SAP com assistente de IA e um app de medição que funciona sem internet.",
     "Disponível para vagas de desenvolvimento full stack.",
   ],
+  /** Texto da seção "Sobre" (o último parágrafo aparece em destaque). */
+  about: [
+    "Sou desenvolvedor full stack em Barra Mansa (RJ) e estudo Engenharia de Software no Centro Universitário de Barra Mansa (UBM), no 6º período, com formatura prevista para 2027.",
+    "Comecei em 2025 fazendo sites para clientes como freelancer. Depois, construí sistemas completos para a manutenção de uma siderúrgica, do banco de dados à interface que a equipe usa em campo pelo celular.",
+    "Disponível para vagas de desenvolvimento full stack.",
+  ],
   education: "Engenharia de Software · 6º período (conclusão em 2027)",
   location: "Barra Mansa - RJ, Brasil",
+  city: "Barra Mansa, RJ",
+  timeZone: "America/Sao_Paulo",
   email: "lucasgrafael05@gmail.com",
   whatsapp: "5524999597969",
-  resumeUrl: `${BASE_PATH}/resume.pdf`,
+  resumeUrl: "/resume.pdf",
   /** Nome do arquivo quando o recrutador baixa o currículo. */
   resumeFileName: "Curriculo-Lucas-Gabriel-Desenvolvedor.pdf",
   availableForWork: true,
@@ -113,7 +122,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Tailwind CSS", slug: "tailwindcss" },
       { name: "Three.js", slug: "threedotjs" },
       { name: "Zod", slug: "zod" },
-      { name: "PWA" },
+      { name: "PWA", slug: "pwa" },
       { name: "Design Responsivo" },
     ],
   },
@@ -138,8 +147,7 @@ export const skillCategories: SkillCategory[] = [
       { name: "Git", slug: "git" },
       { name: "Vite", slug: "vite" },
       { name: "GitHub", slug: "github" },
-      // Sem slug: a Microsoft pediu a remoção do ícone do VS Code do Simple
-      // Icons (o mesmo motivo pelo qual o logo do LinkedIn não carrega).
+      // Sem slug: a Microsoft pediu a remoção do ícone do VS Code do Simple Icons.
       { name: "VS Code" },
       { name: "Render", slug: "render" },
       { name: "Vercel", slug: "vercel" },
@@ -150,7 +158,7 @@ export const skillCategories: SkillCategory[] = [
 // `liveUrl`/`repoUrl` ficam de fora quando ainda não há um link público:
 // é melhor não mostrar um botão do que mostrar um que não leva a lugar
 // nenhum. Os sistemas da siderúrgica não têm link de código de propósito:
-// os repositórios citam a empresa. A ordem aqui é a ordem da vitrine
+// os repositórios citam a empresa. A ordem aqui é a ordem da página
 // (os sistemas aparecem primeiro, depois os sites).
 export const projects: Project[] = [
   {
@@ -351,8 +359,8 @@ export const timeline: TimelineItem[] = [
       "RTS EPI, catálogo digital e meu primeiro projeto vendido, e o site da Oficina do Ar, no ar com domínio próprio.",
   },
   {
-    period: "2025 - 2026",
-    title: "OMS - gestão da manutenção industrial",
+    period: "2025 – 2026",
+    title: "OMS — gestão da manutenção industrial",
     place: "Python, FastAPI, PostgreSQL e PWA",
     description: "API com 120+ endpoints, painel em tempo real do desgaste das peças, visualização 3D das máquinas e laudos em PDF.",
   },
@@ -369,3 +377,77 @@ export const timeline: TimelineItem[] = [
     description: "Conclusão prevista para 2027.",
   },
 ];
+
+/** Como eu trabalho (aparece no "Sobre"). */
+export const workflow = [
+  {
+    title: "Entender",
+    description: "Converso com quem vai usar e entendo o processo de verdade antes de escrever a primeira linha de código.",
+  },
+  {
+    title: "Planejar",
+    description: "Modelo o banco de dados e a arquitetura a partir do fluxo real de trabalho, não do que parece bonito no papel.",
+  },
+  {
+    title: "Construir",
+    description: "Entregas pequenas, versionadas no Git e testadas, validando com quem usa a cada etapa.",
+  },
+  {
+    title: "Entregar",
+    description: "Publico, documento e acompanho o uso real. O projeto não termina no deploy.",
+  },
+];
+
+export type CapabilityDemo = "dashboard" | "offline" | "sites" | "assistant";
+
+/** O que eu sei fazer: cada item aponta para projetos reais (pelos slugs). */
+export const capabilities: {
+  demo: CapabilityDemo;
+  title: string;
+  description: string;
+  usedIn: string[];
+  stack: string[];
+}[] = [
+  {
+    demo: "dashboard",
+    title: "Sistemas completos, do banco à interface",
+    description: "API REST, banco relacional, painéis com indicadores, auditoria e controle de acesso por perfil.",
+    usedIn: ["nexus", "oms", "abastecimento"],
+    stack: ["FastAPI", "Next.js", "PostgreSQL", "Recharts"],
+  },
+  {
+    demo: "offline",
+    title: "Apps que funcionam offline",
+    description: "PWAs instaláveis que salvam os dados no aparelho e sincronizam quando a conexão volta.",
+    usedIn: ["pass-line", "oms"],
+    stack: ["Service Worker", "Dexie.js", "Supabase"],
+  },
+  {
+    demo: "assistant",
+    title: "IA integrada ao sistema",
+    description: "Respostas que consultam o banco e citam a fonte: busca em documentos com RAG e assistente que encontra ordens, pedidos e fornecedores.",
+    usedIn: ["nexus", "abastecimento"],
+    stack: ["RAG", "pgvector", "LLMs", "PostgreSQL"],
+  },
+  {
+    demo: "sites",
+    title: "Sites responsivos",
+    description: "Sites e catálogos pensados primeiro pro celular, com contato direto pelo WhatsApp.",
+    usedIn: ["rts-epi", "oficina-do-ar", "brasa-da-vila"],
+    stack: ["HTML", "CSS", "JavaScript"],
+  },
+];
+
+/** Números de destaque, todos contados a partir do conteúdo acima. */
+export function getFacts() {
+  const systems = projects.filter((project) => project.category === "sistema").length;
+  const sites = projects.length - systems;
+  const live = projects.filter((project) => project.liveUrl).length;
+  return [
+    // Contado no código da API da OMS (routers/*.py): 122 rotas em out/2026.
+    { value: "120+", label: "endpoints na API da OMS" },
+    { value: String(projects.length), label: `projetos: ${systems} sistemas e ${sites} sites` },
+    { value: String(live), label: "projetos no ar" },
+    { value: "2027", label: "formatura em Eng. de Software" },
+  ];
+}
