@@ -47,6 +47,9 @@ Cada item de `projects` vira um card na home e uma página própria em
 - `accent`: cor do projeto (detalhes do card e da página).
 - `liveUrl`, `repoUrl` e `note`: links e aviso curto (ex: "Sistema interno").
   Sistema interno sem link: prints com dados fictícios e um `note` dizendo isso.
+- `real: true`: projeto feito para uma demanda real (cliente ou empresa). Ganha o selo
+  "Projeto real" no card e na página e entra na conta do topo. Projetos pessoais e
+  demos ficam sem ele (e vale dizer no `note` quando é demonstração).
 
 Links antigos no formato `/#projeto-nexus` (de currículos e e-mails já enviados)
 continuam funcionando: levam à página nova.

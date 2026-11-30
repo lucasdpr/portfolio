@@ -52,6 +52,8 @@ export type Project = {
   repoUrl?: string;
   /** Aviso curto quando não há link público (ex: sistema interno). */
   note?: string;
+  /** Feito para uma demanda real (cliente ou empresa), não um projeto pessoal ou demo. */
+  real?: boolean;
 };
 
 export type TimelineItem = {
@@ -193,6 +195,7 @@ export const projects: Project[] = [
   },
   {
     slug: "oms",
+    real: true,
     title: "OMS",
     headline: "Gestão da manutenção industrial, do chão de fábrica à gerência.",
     problem:
@@ -224,6 +227,7 @@ export const projects: Project[] = [
   },
   {
     slug: "logistica",
+    real: true,
     title: "OMS Logística",
     headline: "Pedidos de caminhão e carreta pelo celular, da aprovação à entrega.",
     description:
@@ -282,6 +286,7 @@ export const projects: Project[] = [
   },
   {
     slug: "abastecimento",
+    real: true,
     title: "Central de Abastecimento",
     headline: "Um painel inteligente em cima das planilhas do SAP.",
     problem:
@@ -303,6 +308,7 @@ export const projects: Project[] = [
   },
   {
     slug: "pass-line",
+    real: true,
     title: "Pass-Line",
     headline: "Fichas de medição em papel viraram um app que funciona offline.",
     problem:
@@ -322,30 +328,8 @@ export const projects: Project[] = [
     note: "Sistema interno · demonstração sob pedido",
   },
   {
-    slug: "economy-bot",
-    title: "Economy Bot",
-    headline: "Bot de Discord com economia, loja e painel web.",
-    description:
-      "Bot de economia para servidores do Discord com carteira, banco, loja de cargos e ranking, e um site onde os administradores entram com a conta do Discord para gerenciar tudo.",
-    highlights: [
-      "13 comandos de barra (/) com recompensas, transferências, roubo e banco",
-      "Login com Discord (OAuth2) e painel de gestão da loja e da moeda por servidor",
-      "Página pública de ranking e loja de cada servidor",
-      "Plano Premium por servidor, ativado pelo painel do dono do bot",
-    ],
-    category: "sistema",
-    year: "2026",
-    tags: ["Node.js", "discord.js", "Express", "EJS", "SQLite", "OAuth2", "Render"],
-    accent: "#6366f1",
-    stats: [{ value: "13", label: "comandos de barra" }],
-    screenshot: "/projetos/economy-bot.jpg",
-    showcase: "/projetos/economy-bot-completo.jpg",
-    gallery: ["/projetos/economy-bot-ranking.jpg"],
-    repoUrl: "https://github.com/lucasdpr/economy-bot",
-    note: "Prints com dados de demonstração",
-  },
-  {
     slug: "bad-luck",
+    real: true,
     title: "Bad Luck Tattoo & Piercing",
     headline: "Estúdio de tattoo e piercing com explorador interativo e agendamento pelo WhatsApp.",
     description:
@@ -366,10 +350,11 @@ export const projects: Project[] = [
     gallery: ["/projetos/bad-luck-piercing.jpg", "/projetos/bad-luck-agendamento.jpg", "/projetos/bad-luck-tattoo.jpg"],
     liveUrl: "https://badlucktattoepiercing.vercel.app/",
     repoUrl: "https://github.com/lucasdpr/badlucktattoepiercing",
-    note: "Versão de demonstração · fotos provisórias",
+    note: "Fotos provisórias",
   },
   {
     slug: "noctun",
+    real: true,
     title: "Noctun Tarot",
     headline: "Site de leituras de tarot com loja e pedido pelo WhatsApp.",
     description:
@@ -389,6 +374,7 @@ export const projects: Project[] = [
   },
   {
     slug: "rts-epi",
+    real: true,
     title: "RTS EPI",
     headline: "Catálogo digital: meu primeiro projeto vendido como freelancer.",
     description:
@@ -405,6 +391,7 @@ export const projects: Project[] = [
   },
   {
     slug: "oficina-do-ar",
+    real: true,
     title: "Oficina do Ar",
     headline: "Site institucional em produção, com domínio próprio.",
     description:
@@ -421,21 +408,21 @@ export const projects: Project[] = [
     title: "Casa de Mainha",
     headline: "Cafeteria e confeitaria: cardápio por categoria, mapa e contato pelo WhatsApp.",
     description:
-      "Site de uma cafeteria e confeitaria em Barra Mansa (RJ), com identidade afetiva (azulejos, fotos em polaroide e letra manuscrita): cardápio em abas por categoria, como chegar com mapa e contato direto pelo WhatsApp.",
+      "Projeto de demonstração de site para cafeteria e confeitaria, com identidade afetiva (azulejos, fotos em polaroide e letra manuscrita): cardápio em abas por categoria, como chegar com mapa e contato direto pelo WhatsApp.",
     category: "site",
     year: "2026",
     tags: ["HTML5", "CSS3", "JavaScript"],
     accent: "#9f1239",
     screenshot: "/projetos/casa-de-mainha.jpg",
     gallery: ["/projetos/casa-de-mainha-cardapio.jpg"],
-    note: "Sem link público no momento",
+    note: "Projeto de demonstração · sem link público",
   },
   {
     slug: "barro",
     title: "Barro Interiores",
     headline: "Estúdio de interiores apresentado por uma paleta de quatro tons de terra.",
     description:
-      "Site de apresentação de um estúdio de interiores: manifesto, cinco ambientes de um mesmo apartamento e a paleta de quatro tons que se repete em cada projeto. Direção de arte com tipografia serifada, cores de terra e imagens grandes.",
+      "Projeto de demonstração: site de apresentação para um estúdio de interiores, com manifesto, cinco ambientes de um mesmo apartamento e a paleta de quatro tons que se repete em cada projeto. Direção de arte com tipografia serifada, cores de terra e imagens grandes.",
     category: "site",
     year: "2026",
     tags: ["HTML5", "CSS3", "JavaScript"],
@@ -443,6 +430,7 @@ export const projects: Project[] = [
     screenshot: "/projetos/barro.jpg",
     gallery: ["/projetos/barro-ambientes.jpg", "/projetos/barro-paleta.jpg"],
     repoUrl: "https://github.com/lucasdpr/tons-de-terra-guilherme-",
+    note: "Projeto de demonstração",
   },
   {
     slug: "brasa-da-vila",
@@ -487,7 +475,7 @@ export const timeline: TimelineItem[] = [
     title: "Órbita e novos sites",
     place: "Discord, funções serverless e negócios locais",
     description:
-      "Site da comunidade Órbita integrado ao Discord (login, bingo ao vivo e rotinas agendadas) e sites para um estúdio de tattoo e piercing, uma cafeteria e um estúdio de interiores.",
+      "Site da comunidade Órbita integrado ao Discord (login, bingo ao vivo e rotinas agendadas), sites para o estúdio Bad Luck e para o Noctun Tarot, e demos para cafeteria e estúdio de interiores.",
   },
   {
     period: "Atual",
@@ -552,7 +540,7 @@ export const capabilities: {
     demo: "integrations",
     title: "Integrações e bots",
     description: "Bots e sites que conversam com plataformas de terceiros: login com OAuth2, comandos e botões no Discord, assinaturas conferidas e rotinas agendadas.",
-    usedIn: ["orbita", "economy-bot"],
+    usedIn: ["orbita"],
     stack: ["Discord API", "OAuth2", "Node.js", "Serverless"],
   },
   {
@@ -566,13 +554,12 @@ export const capabilities: {
 
 /** Números de destaque, todos contados a partir do conteúdo acima. */
 export function getFacts() {
-  const systems = projects.filter((project) => project.category === "sistema").length;
-  const sites = projects.length - systems;
   const live = projects.filter((project) => project.liveUrl).length;
+  const real = projects.filter((project) => project.real).length;
   return [
     // Contado no código da API da OMS (routers/*.py): 122 rotas em out/2026.
     { value: "120+", label: "endpoints na API da OMS" },
-    { value: String(projects.length), label: `projetos: ${systems} sistemas e ${sites} sites` },
+    { value: String(projects.length), label: `projetos, ${real} para demandas reais` },
     { value: String(live), label: "projetos no ar" },
     { value: "2027", label: "formatura em Eng. de Software" },
   ];

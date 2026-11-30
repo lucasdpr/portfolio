@@ -34,7 +34,7 @@ Feito para abrir rápido, funcionar em qualquer navegador e passar por auditoria
 
 Home, `next start` local, várias rodadas (a nota de celular varia com a velocidade da máquina).
 As páginas de projeto ficam em 92–96 no celular. A home caiu em relação à primeira versão
-(92–93) porque cresceu: 14 projetos e a faixa de logos, cerca de 1.400 elementos.
+(92–93) porque cresceu: 13 projetos e a faixa de logos, cerca de 1.400 elementos.
 
 axe-core (WCAG 2.2 AA): nenhuma violação na home e nas páginas de projeto, em tema claro e escuro.
 

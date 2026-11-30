@@ -2,6 +2,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { ViewTransition, type CSSProperties } from "react";
 import { ArrowUpRight, LockSimple } from "@phosphor-icons/react/dist/ssr";
+import { RealBadge } from "@/components/ui/real-badge";
 import { BrowserFrame } from "@/components/ui/browser-frame";
 import { ProjectShot } from "@/components/ui/project-shot";
 import { Section, SectionHeading } from "@/components/ui/section";
@@ -62,10 +63,13 @@ function ProjectCard({ project, variant, className = "" }: { project: ResolvedPr
 
       <div className={`flex flex-col px-3 pb-3 pt-5 sm:px-4 ${featured ? "" : "flex-1"}`}>
         <div className="flex items-center justify-between gap-4">
-          <p className="eyebrow flex items-center gap-2">
-            <span className="font-semibold text-project">{pad(project.index + 1)}</span>
-            {categoryLabel(project)} · {project.year}
-          </p>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2">
+            <p className="eyebrow flex items-center gap-2">
+              <span className="font-semibold text-project">{pad(project.index + 1)}</span>
+              {categoryLabel(project)} · {project.year}
+            </p>
+            {project.real && <RealBadge />}
+          </div>
           <span
             aria-hidden="true"
             className="flex size-8 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 group-hover:border-transparent group-hover:bg-fg group-hover:text-bg"
@@ -130,6 +134,7 @@ function SiteRow({ project }: { project: ResolvedProject }) {
           <span className="block truncate text-xl font-semibold tracking-tight text-fg transition-colors group-hover:text-[color-mix(in_oklab,var(--project)_62%,var(--fg))] sm:text-2xl">
             {project.title}
           </span>
+          {project.real && <RealBadge className="mt-1.5" />}
           <span className="mt-1 block text-sm text-muted md:hidden">{project.headline}</span>
         </span>
         <span className="hidden text-sm leading-relaxed text-muted md:block">{project.headline}</span>
@@ -164,13 +169,14 @@ export function ProjectsSection() {
   const systems = all.filter((project) => project.category === "sistema");
   const sites = all.filter((project) => project.category === "site");
   const live = all.filter((project) => project.liveUrl).length;
+  const real = all.filter((project) => project.real).length;
   const spans = normalSpans(Math.max(0, systems.length - 2));
 
   return (
     <Section id="projetos" label="Projetos">
       <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
         <SectionHeading label="Projetos" title="O que eu já construí.">
-          {all.length} projetos — {systems.length} sistemas e {sites.length} sites, {live} deles no ar. Cada um tem uma página com o problema, a solução e os números.
+          {all.length} projetos — {systems.length} sistemas e {sites.length} sites. {real} foram feitos para demandas reais de clientes e da empresa, e {live} estão no ar. Cada um tem uma página com o problema, a solução e os números.
         </SectionHeading>
       </div>
 

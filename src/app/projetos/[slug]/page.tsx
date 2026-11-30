@@ -8,6 +8,7 @@ import { ProjectGallery } from "@/components/project/project-gallery";
 import { BrandIcon, slugForTag } from "@/components/ui/brand-icon";
 import { BrowserFrame } from "@/components/ui/browser-frame";
 import { ProjectShot } from "@/components/ui/project-shot";
+import { RealBadge } from "@/components/ui/real-badge";
 import { profile, projects } from "@/lib/data";
 import { projectHref, shotTransitionName } from "@/lib/navigation";
 import { categoryLabel, displayUrl, getAdjacentProjects, getProject } from "@/lib/projects";
@@ -78,6 +79,7 @@ export default async function ProjectPage({ params }: PageProps<"/projetos/[slug
                 <span className="text-subtle">/ {pad(projects.length)}</span>
                 <span aria-hidden="true" className="h-px w-6 bg-line-strong" />
                 {categoryLabel(project)} · {project.year}
+                {project.real && <RealBadge className="ml-1" />}
               </p>
               <h1 className="display enter mt-5 text-fg" style={{ "--d": 60 } as CSSProperties}>
                 {project.title}

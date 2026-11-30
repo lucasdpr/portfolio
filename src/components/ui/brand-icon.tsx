@@ -1,7 +1,6 @@
 import {
   siCss,
   siDiscord,
-  siDiscorddotjs,
   siDocker,
   siExpress,
   siFastapi,
@@ -24,7 +23,6 @@ import {
   siReact,
   siRender,
   siSqlalchemy,
-  siSqlite,
   siSupabase,
   siTailwindcss,
   siThreedotjs,
@@ -48,7 +46,6 @@ import {
 const ICONS: Record<string, SimpleIcon> = {
   css: siCss,
   discord: siDiscord,
-  discorddotjs: siDiscorddotjs,
   docker: siDocker,
   express: siExpress,
   fastapi: siFastapi,
@@ -71,7 +68,6 @@ const ICONS: Record<string, SimpleIcon> = {
   react: siReact,
   render: siRender,
   sqlalchemy: siSqlalchemy,
-  sqlite: siSqlite,
   supabase: siSupabase,
   tailwindcss: siTailwindcss,
   threedotjs: siThreedotjs,
@@ -87,7 +83,6 @@ const ICONS: Record<string, SimpleIcon> = {
 const TAG_TO_SLUG: Record<string, string> = {
   "CSS3": "css",
   "Discord API": "discord",
-  "discord.js": "discorddotjs",
   "Docker": "docker",
   "Express": "express",
   "FastAPI": "fastapi",
@@ -105,7 +100,6 @@ const TAG_TO_SLUG: Record<string, string> = {
   "React": "react",
   "Render": "render",
   "SQLAlchemy": "sqlalchemy",
-  "SQLite": "sqlite",
   "Supabase": "supabase",
   "Tailwind CSS": "tailwindcss",
   "Three.js": "threedotjs",
@@ -119,7 +113,7 @@ export function slugForTag(tag: string) {
   return TAG_TO_SLUG[tag];
 }
 
-/** Cor da marca — marcas escuras (Next.js, Vercel, SQLite...) usam a cor do texto, para não sumir no fundo escuro. */
+/** Cor da marca — marcas escuras (Next.js, Vercel, GitHub...) usam a cor do texto, para não sumir no fundo escuro. */
 function hoverColor(hex: string) {
   const [r, g, b] = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16) / 255);
   const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
