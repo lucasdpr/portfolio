@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ViewTransition, type CSSProperties } from "react";
-import { ArrowUpRight, LockSimple } from "@phosphor-icons/react/dist/ssr";
+import { ArrowUpRight, Globe, LockSimple } from "@phosphor-icons/react/dist/ssr";
 import { RealBadge } from "@/components/ui/real-badge";
 import { BrowserFrame } from "@/components/ui/browser-frame";
 import { ProjectShot } from "@/components/ui/project-shot";
@@ -112,7 +112,7 @@ function ProjectCard({ project, variant, className = "" }: { project: ResolvedPr
 
 function SiteRow({ project }: { project: ResolvedProject }) {
   return (
-    <li className="reveal">
+    <li className="reveal relative">
       <Link
         href={projectHref(project.slug)}
         transitionTypes={["nav-forward"]}
@@ -139,13 +139,29 @@ function SiteRow({ project }: { project: ResolvedProject }) {
         </span>
         <span className="hidden text-sm leading-relaxed text-muted md:block">{project.headline}</span>
         <span className="hidden font-mono text-xs text-subtle md:block">{project.year}</span>
-        <span
-          aria-hidden="true"
-          className="flex size-9 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 group-hover:border-transparent group-hover:bg-fg group-hover:text-bg"
-        >
-          <ArrowUpRight size={14} weight="bold" className="transition-transform duration-300 group-hover:rotate-45" />
+        <span className="flex items-center gap-2">
+          {/* Reserva o lugar do botão do site, que fica por cima do link da linha. */}
+          <span aria-hidden="true" className="size-9" />
+          <span
+            aria-hidden="true"
+            className="flex size-9 items-center justify-center rounded-full border border-line text-muted transition-all duration-300 group-hover:border-transparent group-hover:bg-fg group-hover:text-bg"
+          >
+            <ArrowUpRight size={14} weight="bold" className="transition-transform duration-300 group-hover:rotate-45" />
+          </span>
         </span>
       </Link>
+      {project.liveUrl && (
+        <a
+          href={project.liveUrl}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={`Abrir o site ${project.title} (nova aba)`}
+          title="Abrir o site"
+          className="absolute right-[2.75rem] top-1/2 flex size-9 -translate-y-1/2 items-center justify-center rounded-full border border-line-strong bg-bg text-fg transition-colors hover:bg-fg hover:text-bg sm:right-[3.25rem]"
+        >
+          <Globe size={16} weight="bold" />
+        </a>
+      )}
     </li>
   );
 }
